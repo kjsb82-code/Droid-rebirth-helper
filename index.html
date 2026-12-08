@@ -43,14 +43,14 @@ input.field{font-size:18px}.cyclebar{display:flex;gap:7px;margin:14px 0 4px}.cy{
 .dexProgress{height:8px;background:#252d40;border-radius:999px;overflow:hidden;margin:10px 0}.dexProgress>i{display:block;background:linear-gradient(90deg,#ff9900,#ffdc78);height:100%;border-radius:999px}
 .dexGroup{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.dexGroup>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:950;padding:5px 0 12px}.dexGroup>summary::-webkit-details-marker{display:none}
 .dexGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dexTile{border:1px solid #2c3751;background:#0c1121;border-radius:15px;overflow:hidden;min-width:0}.dexTile.complete{border-color:#45986b}.dexTile.partial{border-color:#7c6333}.dexTileHead{cursor:pointer;display:block;padding:9px;list-style:none}.dexTileHead::-webkit-details-marker{display:none}.dexArt{height:86px;border-radius:11px;background:radial-gradient(circle at 50% 32%,#35435e,#151c30 70%);display:flex;align-items:center;justify-content:center;position:relative}.dexTile:not(.partial):not(.complete) .dexArt{filter:saturate(.55);opacity:.78}.dexArt svg{height:78px;width:86px;filter:drop-shadow(0 7px 5px #0008)}.dexTitle{font-size:13px;font-weight:950;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:8px}.dexSub{font-size:11px;color:#9ca8c0;margin-top:2px}.dexTileBody{padding:0 9px 10px}.dexQuick{display:block;width:100%;padding:9px 4px;background:#202a40;border:1px solid #3b4761;color:white;border-radius:9px;font-weight:850;font-size:11px;margin:5px 0}.dexVariants{grid-template-columns:1fr 1fr;gap:6px}.dexVariants label{font-size:11px;letter-spacing:0;text-transform:none;margin:0}.dexVariants input{width:15px;height:15px}.dexEmpty{color:var(--muted);padding:15px;text-align:center}.dexGroupCount{color:#aab4c8;font-size:12px;font-weight:700}
-.dexRoleLabel{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#aab4c8;gap:6px;margin:7px 0}.dexRoleLabel select{background:#202a40;color:white;border:1px solid #3b4761;border-radius:7px;padding:5px;font-size:11px;max-width:75%}</style>
+.dexRoleLabel{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#aab4c8;gap:6px;margin:7px 0}.dexRoleLabel select{background:#202a40;color:white;border:1px solid #3b4761;border-radius:7px;padding:5px;font-size:11px;max-width:75%}body{background:#080d18}.wrap{padding-bottom:110px}.tabs{position:fixed!important;bottom:0;left:0;right:0;top:auto!important;z-index:20;display:grid!important;grid-template-columns:repeat(3,1fr);gap:5px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#101827;border-top:1px solid #334155}.tab{font-size:11px!important;padding:10px 4px!important}.card{border-radius:18px;background:#121c2c;border-color:#26354a}.dexArt{height:48px}.dexArt svg{max-height:43px}.scourgeRow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #30334b}.scourgeRow b{flex:1;min-width:100px;color:#c4a5ff}.scourgeRow label{font-size:12px}.brand{letter-spacing:.08em}</style>
 </head>
 <body><div class="wrap">
 <div class="brand">REBIRTH HELPER</div><div class="sub">DROID TYCOON</div>
 <div class="tabs">
  <button class="tab on" id="rebirthTab" onclick="showView('rebirth')">REBIRTH</button>
  <button class="tab" id="searchTab" onclick="showView('search')">SEARCH</button><button class="tab" id="droidexTab" onclick="showView('droidex')">DROIDEX</button><button class="tab" id="fusionTab" onclick="showView('fusion')">FUSIONS</button>
-</div>
+<button class="tab" id="scourgeTab" onclick="showView('scourge')">SCOURGE</button><button class="tab" id="settingsTab" onclick="showView('settings')">SETTINGS</button></div>
 
 <div id="rebirthView" class="view on">
  <div class="card compact">
@@ -81,9 +81,9 @@ input.field{font-size:18px}.cyclebar{display:flex;gap:7px;margin:14px 0 4px}.cy{
  <div id="result"></div>
 </div>
 
-<div class="small">Fan-made helper. Requirement data can change when Droid Tycoon updates. “Keep” means the same droid is required again later in this cycle, so it may be worth retaining/upgrading. Higher variants satisfy lower requirements. Kyber requirements include active Kyber in Cycle 6. Green, Blue or Purple active Kyber qualifies; dormant Kyber does not.</div>
+<div id="scourgeView" class="view"><div class="card"><div class="sectionTitle">SCOURGEDEX</div><p class="hint">Track owned and handed-in droids separately. Candidate list is drawn from the Droidex, not a verified Scourge roster.</p><label>Prestige resets <input type="number" min="0" id="prestige" class="field" onchange="localStorage.setItem('scourgePrestige',this.value)"></label><label>Active Scourge droids <input type="number" min="0" id="activeScourge" class="field" onchange="localStorage.setItem('scourgeActive',this.value)"></label><p class="hint">Hive Mind bonus rates and rewards are not verified in this build.</p><input id="scourgeSearch" class="field" placeholder="Find a droid" oninput="renderScourge()"><div id="scourgeList"></div></div></div><div id="settingsView" class="view"><div class="card"><div class="sectionTitle">BACKUP & RESTORE</div><p>Save a copy of your collection before clearing browser data.</p><button class="navBtn" onclick="backup()">EXPORT BACKUP</button><input type="file" accept=".json" onchange="restore(this.files[0])" class="field"></div></div><div class="small">Fan-made helper. Requirement data can change when Droid Tycoon updates. “Keep” means the same droid is required again later in this cycle, so it may be worth retaining/upgrading. Higher variants satisfy lower requirements. Kyber requirements include active Kyber in Cycle 6. Green, Blue or Purple active Kyber qualifies; dormant Kyber does not.</div>
 </div>
-<script src="data.js?v=15"></script>
+<script src="data.js?v=16"></script>
 <script>
 const TIER=["DEFAULT","GOLD","DIAMOND","RAINBOW","BESKAR","GALACTIC","STELLAR","KYBER"];
 const COLORS={1:"#ff9d00",2:"#21e3e5",3:"#ff2aa4",4:"#7628ff",5:"#7ee43b",6:"#58e0ae"};
@@ -97,25 +97,25 @@ function allNames(){return [...new Set(rows().flatMap(r=>r.reqs.map(x=>x.name)))
 function requirements(name){return rows().flatMap(r=>r.reqs.filter(x=>x.name===name).map(x=>({...x,rb:r.rb})))}
 function keepSellFor(name,afterRb){
  const later=requirements(name).filter(x=>x.rb>afterRb);
- if(!later.length)return{keep:false,label:"SELL",detail:"Not needed again"};
+ if(!later.length){const f=FUSION_RECIPES.filter(r=>r.slice(2).some(n=>n.toUpperCase()===name.toUpperCase())&&requirements(r[1].toUpperCase()).some(x=>x.rb>afterRb));if(f.length)return{keep:true,label:"FUSION",detail:f.map(r=>r[1]).join(", ")};return{keep:false,label:"SELL",detail:"No later direct requirement"};}
  const n=later[0]; return{keep:true,label:"KEEP",detail:`RB ${n.rb} · ${n.tier}`};
 }
 function showView(v){
  $("#rebirthView").classList.toggle("on",v==="rebirth"); $("#searchView").classList.toggle("on",v==="search");
  $("#rebirthTab").classList.toggle("on",v==="rebirth"); $("#searchTab").classList.toggle("on",v==="search");
- for(const name of ["droidex","fusion"]){$("#"+name+"View").classList.toggle("on",v===name);$("#"+name+"Tab").classList.toggle("on",v===name)}
- if(v==="droidex")renderDex(); if(v==="fusion")renderFusions();
+ for(const name of ["droidex","fusion","scourge","settings"]){$("#"+name+"View").classList.toggle("on",v===name);$("#"+name+"Tab").classList.toggle("on",v===name)}
+ if(v==="scourge")renderScourge(); if(v==="droidex")renderDex(); if(v==="fusion")renderFusions();
 }
 function setCycle(n){cycle=n;localStorage.cycle=n;$("#search").value="";init()}
 function moveRebirth(delta){
- current=Math.max(1,Math.min(40,current+delta)); localStorage.rb=current; renderRebirth(); render();
+ current=Math.max(1,Math.min(50,current+delta)); localStorage.rb=current; renderRebirth(); render();
  window.scrollTo({top:0,behavior:"smooth"});
 }
 function jumpRebirth(value){
- current=Math.max(1,Math.min(40,+value)); localStorage.rb=current; renderRebirth(); render();
+ current=Math.max(1,Math.min(50,+value)); localStorage.rb=current; renderRebirth(); render();
 }
 function setSearchRebirth(value){
- searchCurrent=Math.max(1,Math.min(40,+value)); localStorage.searchRb=searchCurrent; render();
+ searchCurrent=Math.max(1,Math.min(50,+value)); localStorage.searchRb=searchCurrent; render();
 }
 function reqRows(rb,withActions){
  const r=rows().find(x=>x.rb===rb); if(!r)return "";
@@ -128,17 +128,17 @@ function renderRebirth(){
  document.documentElement.style.setProperty("--accent",COLORS[cycle]);
  $("#cycles").innerHTML=[1,2,3,4,5,6].map(n=>`<button class="cy ${n===cycle?'on':''}" onclick="setCycle(${n})">${n}</button>`).join("");
  $("#searchCycleLabel").textContent=`Cycle ${cycle}`;
- $("#searchRebirthSelect").innerHTML=Array.from({length:40},(_,i)=>`<option value="${i+1}" ${i+1===searchCurrent?'selected':''}>Rebirth ${i+1}</option>`).join("");
- $("#rebirthSelect").innerHTML=Array.from({length:40},(_,i)=>`<option value="${i+1}" ${i+1===current?'selected':''}>Rebirth ${i+1}</option>`).join("");
+ $("#searchRebirthSelect").innerHTML=Array.from({length:50},(_,i)=>`<option value="${i+1}" ${i+1===searchCurrent?'selected':''}>Rebirth ${i+1}</option>`).join("");
+ $("#rebirthSelect").innerHTML=Array.from({length:50},(_,i)=>`<option value="${i+1}" ${i+1===current?'selected':''}>Rebirth ${i+1}</option>`).join("");
  $("#currentPanel").innerHTML=`<div class="sectionTitle"><span>CURRENT · REBIRTH ${current}</span><span class="mini">Cycle ${cycle}</span></div><div class="mini" style="margin-bottom:8px">What you need now — and what to do afterwards</div>${reqRows(current,true)}`;
- if(current<40){
+ if(current<50){
    $("#nextPanel").style.display="";
    $("#nextPanel").innerHTML=`<div class="sectionTitle"><span>NEXT · REBIRTH ${current+1}</span></div><div class="mini" style="margin-bottom:8px">Get these ready next</div>${reqRows(current+1,false)}`;
  }else{
-   $("#nextPanel").style.display=""; $("#nextPanel").innerHTML=`<div class="sectionTitle"><span>CYCLE COMPLETE</span></div><div class="mini">Rebirth 40 is the final rebirth in this cycle.</div>`;
+   $("#nextPanel").style.display=""; $("#nextPanel").innerHTML=`<div class="sectionTitle"><span>CYCLE COMPLETE</span></div><div class="mini">Rebirth 50 is the final rebirth in this cycle.</div>`;
  }
  $("#prevBtn").disabled=current===1; $("#prevBtn").style.opacity=current===1?".4":"1";
- $("#nextBtn").disabled=current===40; $("#nextBtn").style.opacity=current===40?".4":"1";
+ $("#nextBtn").disabled=current===50; $("#nextBtn").style.opacity=current===50?".4":"1";
 }
 function render(){
  const q=$("#search")?.value.trim().toUpperCase()||"";
@@ -149,7 +149,7 @@ function render(){
  const req=requirements(exact),future=req.filter(x=>x.rb>searchCurrent),next=future[0],last=future[future.length-1];
  const owned=$("#owned").value,ownedRank=TIER.indexOf(owned);
  let verdict=!future.length?{cls:"sell",text:"✓ SELL",sub:`After Rebirth ${searchCurrent}, you don't need this droid again in this cycle.`}:{cls:"keep",text:"KEEP",sub:`After Rebirth ${searchCurrent}, next needed at Rebirth ${next.rb} — ${next.tier}. Last needed at Rebirth ${last.rb}.`};
- const rowsHtml=req.map(x=>{const passed=x.rb<=searchCurrent,isNext=next&&x.rb===next.rb,enough=ownedRank>=TIER.indexOf(x.tier);return `<div class="row ${isNext?'next':''}"><div class="rb">RB ${x.rb}</div><div><div class="tier">${x.tier}</div><div class="future">${passed?"passed":isNext?"next requirement":"later this cycle"}</div></div><div class="tag">${passed?"DONE":enough?"HAVE ✓":"UPGRADE"}</div></div>`}).join("");
+ const rowsHtml=req.map(x=>{const passed=x.rb<=searchCurrent,isNext=next&&x.rb===next.rb,enough=ownedRank>=TIER.indexOf(x.tier.startsWith("KYBER")?"KYBER":x.tier);return `<div class="row ${isNext?'next':''}"><div class="rb">RB ${x.rb}</div><div><div class="tier">${x.tier}</div><div class="future">${passed?"passed":isNext?"next requirement":"later this cycle"}</div></div><div class="tag">${passed?"DONE":enough?"HAVE ✓":"UPGRADE"}</div></div>`}).join("");
  $("#result").innerHTML=`<div class="card"><div class="resultHead"><div class="droid">${esc(exact)}</div><div class="pill">CYCLE ${cycle}</div></div><div class="verdict ${verdict.cls}">${verdict.text}<div style="font-size:12px;font-weight:650;margin-top:4px">${verdict.sub}</div></div>${rowsHtml}</div>`;
 }
 function init(){
@@ -164,6 +164,7 @@ document.addEventListener("change",e=>{if(e.target.id==="owned")render()});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
 
 const FUSION_RECIPES=[["Rare", "WHL-EX", "Mouse", "Mouse", "ARG"], ["Rare", "ZRO-TEC", "ID10", "ID10", "2BB"], ["Rare", "BTL-R", "R9", "BDX Explorer", "B1 Battle"], ["Epic", "N-UL", "B1 Heavy", "Gunrunner", "BB"], ["Epic", "SCRP-R", "Gonk", "Groundmech", "R6"], ["Epic", "ARM-CORE", "ARG", "ARG", "B2 Heavy"], ["Epic", "OPT-AR", "R2", "R2", "B2 Super"], ["Legendary", "RO-TOR", "BB9", "Pit", "B1 Battle"], ["Legendary", "FUS-3", "R7", "BU4D", "BU4D"], ["Legendary", "QIK-BIT", "Groundmech", "Groundmech", "BB9"], ["Legendary", "ORB-XL", "CB", "Gunrunner", "B2-RP"], ["Mythic", "RIV-3T", "KX", "IG", "RIC"], ["Mythic", "X-ONK", "KX", "KX", "Gonk"], ["Mythic", "LOW-MO", "A-LT", "A-LT", "Loadlifter"], ["Mythic", "AXL-POD", "RIC", "BDX Explorer", "R7"], ["Mythic", "SRV-0", "RIC-1200", "B1 Heavy", "B1 Heavy"], ["Mythic", "LUG-G", "ID10", "R5", "Loadlifter"]];
+FUSION_RECIPES.push(...[["New", "LFT-3R", "GONK", "IMPERIAL PROBE", "IMPERIAL PROBE"], ["New", "ION PROBE", "MOUSE", "MOUSE", "ID10"], ["New", "QUAD SENTRY", "R5", "R5", "ID10"], ["New", "STRD-3", "SENATE HOVERCAM", "SENATE HOVERCAM", "MPH"], ["New", "KL-NK", "PZ", "PZ", "RIC"], ["New", "HV-EE", "BB9", "BB9", "J09-4MN"], ["New", "BI-BIT", "R9", "R9", "EGL"], ["New", "MO-TRO", "ECG", "A-LT", "A-LT"], ["New", "SKM-MR", "SNOW MOUSE", "A-LT", "A-LT"], ["New", "AX-L", "MPH", "IG", "IG"], ["New", "TOR-Q", "B2-RP", "KT", "KT"]]);
 const GONK_COLLECTION=["GONK","EG-58","EGL","ECG","KT","MPH","PLNK","J09-4MN"];
 const DEX_TIERS=["DEFAULT","GOLD","DIAMOND","RAINBOW","BESKAR","GALACTIC","STELLAR","KYBER WHITE","KYBER GREEN","KYBER BLUE","KYBER PURPLE"];
 const dexKey=(n,t)=>"dex6:"+n.toUpperCase()+":"+t;
@@ -212,10 +213,11 @@ function renderFusionMatches(){
   return `<div class="fusionRecipe" style="padding:13px 0"><div style="font-weight:850;font-size:17px">${esc(r[1])} <span class="mini" style="float:right">${esc(r[0])}</span></div><div class="hint" style="margin-top:7px">${Object.entries(counts).map(([n,c])=>`${c>1?c+' × ':''}${esc(n)}`).join(' + ')} → <b>${esc(r[1])}</b></div></div>`;
  }).join('');
 }
-function renderFusions(){const options=[...new Set(FUSION_RECIPES.flatMap(r=>r.slice(2)))].sort((a,b)=>a.localeCompare(b));$("#fusionIngredients").innerHTML=options.map(n=>`<option value="${esc(n)}"></option>`).join("");renderFusionMatches();let done=FUSION_RECIPES.filter(r=>localStorage.getItem("fusion6:"+r[1])==="1").length;$("#fusionList").innerHTML=`<p class="hint">${done} / ${FUSION_RECIPES.length} completed</p>`+["Rare","Epic","Legendary","Mythic"].map(group=>`<h3 style="color:var(--accent);margin-top:20px">${group.toUpperCase()}</h3>`+FUSION_RECIPES.filter(r=>r[0]===group).map(r=>`<div class="fusionRecipe"><div class="sectionTitle">${esc(r[1])}<label class="mini"><input type="checkbox" data-fusion="${r[1]}" ${localStorage.getItem("fusion6:"+r[1])==="1"?"checked":""}> FUSED</label></div><div class="hint">${r.slice(2).map(esc).join(" + ")} → ${esc(r[1])}</div>${r.slice(2).map((ingredient,i)=>`<label class="ingredient"><input type="checkbox" data-ingredient="${r[1]}:${i}" ${localStorage.getItem("ingredient6:"+r[1]+":"+i)==="1"?"checked":""}> ${esc(ingredient)} ${i>0&&r.slice(2,i+2).filter(x=>x===ingredient).length>1?'(extra copy)':''}</label>`).join("")}</div>`).join("")).join("");}
+function renderFusions(){const options=[...new Set(FUSION_RECIPES.flatMap(r=>r.slice(2)))].sort((a,b)=>a.localeCompare(b));$("#fusionIngredients").innerHTML=options.map(n=>`<option value="${esc(n)}"></option>`).join("");renderFusionMatches();let done=FUSION_RECIPES.filter(r=>localStorage.getItem("fusion6:"+r[1])==="1").length;$("#fusionList").innerHTML=`<p class="hint">${done} / ${FUSION_RECIPES.length} completed</p>`+["Rare","Epic","Legendary","Mythic","New"].map(group=>`<h3 style="color:var(--accent);margin-top:20px">${group.toUpperCase()}</h3>`+FUSION_RECIPES.filter(r=>r[0]===group).map(r=>`<div class="fusionRecipe"><div class="sectionTitle">${esc(r[1])}<label class="mini"><input type="checkbox" data-fusion="${r[1]}" ${localStorage.getItem("fusion6:"+r[1])==="1"?"checked":""}> FUSED</label></div><div class="hint">${r.slice(2).map(esc).join(" + ")} → ${esc(r[1])}</div>${r.slice(2).map((ingredient,i)=>`<label class="ingredient"><input type="checkbox" data-ingredient="${r[1]}:${i}" ${localStorage.getItem("ingredient6:"+r[1]+":"+i)==="1"?"checked":""}> ${esc(ingredient)} ${i>0&&r.slice(2,i+2).filter(x=>x===ingredient).length>1?'(extra copy)':''}</label>`).join("")}</div>`).join("")).join("");}
 document.addEventListener("change",e=>{let x=e.target;if(x.dataset.dex){localStorage.setItem(dexKey(x.dataset.dex,x.dataset.tier),x.checked?"1":"0");renderDex()}if(x.dataset.fusion){localStorage.setItem("fusion6:"+x.dataset.fusion,x.checked?"1":"0");renderFusions()}if(x.dataset.ingredient){localStorage.setItem("ingredient6:"+x.dataset.ingredient,x.checked?"1":"0")}});
 
 document.addEventListener("click",e=>{const btn=e.target.closest("[data-quick-dex]");if(!btn)return;const n=btn.dataset.quickDex,k=dexKey(n,"DEFAULT");localStorage.setItem(k,localStorage.getItem(k)==="1"?"0":"1");renderDex()});
 init();
+function renderScourge(){const q=$("#scourgeSearch").value.toUpperCase();$("#prestige").value=localStorage.getItem("scourgePrestige")||0;$("#activeScourge").value=localStorage.getItem("scourgeActive")||0;$("#scourgeList").innerHTML=dexNames().filter(n=>n.toUpperCase().includes(q)).map(n=>`<div class="scourgeRow"><b>${esc(n)}</b>${["Owned","Handed in"].map(t=>`<label><input type="checkbox" data-scourge="${esc(n.toUpperCase()+":"+t)}" ${localStorage.getItem("scourge:"+n.toUpperCase()+":"+t)==="1"?"checked":""}> ${t}</label>`).join("")}</div>`).join("")}document.addEventListener("change",e=>{if(e.target.dataset.scourge)localStorage.setItem("scourge:"+e.target.dataset.scourge,e.target.checked?"1":"0")});function backup(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({...localStorage})],{type:"application/json"}));a.download="droid-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}async function restore(f){if(!f)return;try{const o=JSON.parse(await f.text());if(!o||Array.isArray(o)||typeof o!=="object")throw Error();if(!confirm("Merge saved backup into this device?"))return;for(const [k,v] of Object.entries(o))if(typeof v==="string"&&/^(dex6:|dexRole:|fusion6:|ingredient6:|scourge|cycle$|rb$|searchRb$)/.test(k))localStorage.setItem(k,v);location.reload()}catch{alert("Invalid backup file")}}
 </script>
 </body></html>

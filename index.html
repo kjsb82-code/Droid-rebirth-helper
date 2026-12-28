@@ -6,67 +6,56 @@
 <link rel="icon" href="icon-192.png">
 <title>Droid Rebirth Helper</title>
 <style>
-:root{--accent:#ff9d00;--bg:#070a16;--card:#101526;--muted:#9aa5ba;--line:#222b42;--good:#55e184;--bad:#ff657a}
-*{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 50% -20%,#1d2744 0,#070a16 45%);color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
-.wrap{max-width:720px;margin:auto;padding:18px 16px 70px}.brand{font-weight:1000;font-style:italic;font-size:34px;letter-spacing:-2px;color:var(--accent);margin:4px 0 0}.sub{font-size:12px;letter-spacing:3px;font-weight:800;color:#aeb7c8;margin-bottom:20px}
-.card{background:rgba(16,21,38,.96);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 12px 30px #0005}
-label{display:block;font-size:12px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.8px;margin-bottom:7px}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{background:#090d19;border:1px solid #2a334b;color:#fff;border-radius:13px;padding:13px;font-size:16px;width:100%}
-input.field{font-size:18px}.cyclebar{display:flex;gap:7px;margin:14px 0 4px}.cy{flex:1;border:1px solid #30394e;background:#0b1020;color:#fff;border-radius:12px;padding:11px 0;font-weight:900}.cy.on{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
-.resultHead{display:flex;align-items:center;justify-content:space-between;gap:12px}.droid{font-size:25px;font-weight:950}.pill{border:1px solid var(--accent);color:var(--accent);padding:5px 9px;border-radius:999px;font-size:11px;font-weight:900}
-.verdict{padding:14px;border-radius:15px;font-size:20px;font-weight:1000;margin:12px 0}.keep{background:#3b1520;color:#ff9baa;border:1px solid #762b3e}.sell{background:#123621;color:#76ef9c;border:1px solid #28633e}
-.row{display:grid;grid-template-columns:72px 1fr auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.rb{font-weight:900}.tier{font-weight:950}.future{color:var(--muted);font-size:12px}
-.tag{font-size:11px;font-weight:900;padding:5px 8px;border-radius:999px;background:#1d2538}.next{outline:1px solid var(--accent);border-radius:12px;padding-left:8px;padding-right:8px}
-.empty{text-align:center;color:var(--muted);padding:24px 8px}.hint{color:var(--muted);font-size:13px;line-height:1.45}.small{font-size:11px;color:#7f8aa1;margin-top:14px}
-.quickTitle{font-weight:900;margin-bottom:10px}.req{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.req:first-of-type{border-top:0}
+:root{--accent:#ff9d00;--bg:#0b111b;--card:#131d2a;--panel:#192536;--muted:#aab7c9;--line:#2a384b;--good:#66dfac;--bad:#ffa1a9;--warn:#ffd18a;--text:#eff4fb}
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px;line-height:1.45;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.4;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}input[type=checkbox]{accent-color:var(--accent);width:19px;height:19px;flex:none;margin:0;vertical-align:middle}summary{cursor:pointer}b,strong{font-weight:700}
+.wrap{max-width:740px;margin:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(86px + env(safe-area-inset-bottom,0px))}
+.appHeader{display:flex;align-items:center;gap:10px;margin:0 0 13px}.brand{font-size:23px;font-weight:800;letter-spacing:-.7px;line-height:1.15}.sub{font-size:11px;color:var(--muted);margin-top:4px}.appMark{width:36px;height:36px;border-radius:10px;display:block;flex:none}
+.tabs{position:fixed;z-index:30;bottom:0;left:0;right:0;display:flex;justify-content:center;padding:6px 8px calc(8px + env(safe-area-inset-bottom,0px));background:#101924;border-top:1px solid var(--line)}
+.tabsInner{width:100%;max-width:740px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.tab{border:0;border-radius:9px;background:transparent;color:var(--muted);min-height:48px;padding:4px 2px;font-size:11px;font-weight:720;position:relative}
+.tab.on{color:var(--accent);background:var(--panel)}.tab.on:before{content:"";position:absolute;top:0;left:28%;right:28%;height:2px;background:var(--accent);border-radius:8px}.tab span{display:block;font-size:19px;line-height:1.15;font-weight:600;margin:0 0 3px}
+.view{display:none}.view.on{display:block}.collectionNav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:#101924;border:1px solid var(--line);padding:4px;border-radius:11px;margin:0 0 11px}.collectionNav[hidden]{display:none}.subTab{padding:9px 2px;min-height:40px;font-size:12px;font-weight:700;color:var(--muted);border:0;background:none;border-radius:6px}.subTab.on{background:var(--panel);color:var(--accent)}
+.progressDock{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:grid;grid-template-columns:minmax(76px,.9fr) 44px minmax(100px,1.2fr) minmax(66px,.68fr);gap:5px;padding:7px;margin:0 0 13px;background:#182434;border:1px solid #34455b;border-radius:12px;box-shadow:0 6px 18px #0007}
+.progressDock .field,.progressDock .navBtn{height:44px;min-width:0;font-size:13px;padding:0 5px;border-radius:8px;white-space:nowrap}.progressDock .pathField{color:var(--accent);border-color:var(--line);font-weight:750}.progressDock .levelField{text-align:center;font-weight:800}.progressDock .prevArrow{font-size:26px;line-height:1}.progressDock .nextArrow{font-size:13px;font-weight:800}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0}.compact{padding:13px}.sectionTitle{display:flex;align-items:baseline;justify-content:space-between;gap:7px;font-size:18px;font-weight:800;letter-spacing:-.25px;margin:0 0 8px}.sectionTitle span{min-width:0}.mini{font-size:12px;color:var(--muted);font-weight:550}.hint{font-size:13px;color:var(--muted);line-height:1.5;margin:7px 0 12px}.small{font-size:11px;color:#8e9caf;line-height:1.5;margin:16px 2px 0}.empty{text-align:center;padding:24px 10px;color:var(--muted)}
+.pageTitle{font-size:24px;font-weight:800;letter-spacing:-.7px;margin:6px 0 2px}.pageSub{color:var(--muted);font-size:13px;margin:0 0 12px}
+label{display:block;font-size:12px;color:var(--muted);font-weight:650;margin:0 0 6px}
+.field{width:100%;background:#0c1420;color:var(--text);border:1px solid #36445a;border-radius:9px;padding:11px 10px;min-height:44px;font-size:16px}
+.navBtn,.smallBtn{border:1px solid #394961;background:#1b293b;color:var(--text);border-radius:9px;min-height:44px;padding:9px 12px;font-size:13px;font-weight:720}.navBtn.primary{background:var(--accent);color:#10151c;border-color:var(--accent)}.smallBtn{min-height:36px;padding:6px 9px;font-size:12px}.wide{width:100%}
+.scopeControl{display:grid;grid-template-columns:minmax(90px,1fr) minmax(150px,1.6fr);gap:8px;align-items:center;margin:12px 0 0}.scopeControl label{margin:0}.scopeControl .field{padding:8px 7px;font-size:14px}
+.rrow{border-top:1px solid var(--line);padding:11px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 10px;align-items:start}.rrow:last-child{padding-bottom:0}.rname{font-size:16px;font-weight:750;overflow-wrap:anywhere;line-height:1.2;margin:0 0 5px}.rtier{font-size:12px}.action{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px}.action small{color:var(--muted);font-size:12px}.readyCheck{display:inline-flex;align-items:center;gap:6px;font-size:12px;margin:0;padding:7px 0;cursor:pointer;white-space:nowrap}.readyCheck input{width:20px;height:20px}.readyCheck:has(input:checked){color:var(--good)}
+.variant{display:inline-flex;align-items:center;gap:5px;color:var(--vcolor,#d9e2ef);font-size:11px;font-weight:750;line-height:1.25;text-transform:uppercase;white-space:normal;max-width:100%}.variant-dot{width:9px;height:9px;border-radius:50%;background:var(--vcolor,#d9e2ef);flex:none;box-shadow:0 0 0 1px #ffffff18}.variant-rainbow .variant-dot{background:linear-gradient(135deg,#fa636c 0%,#f5d554 28%,#66d99c 50%,#6bbafa 70%,#c69cff 100%)}
+.status{display:inline-flex;align-items:center;padding:3px 7px;border-radius:5px;font-size:10px;line-height:1.45;font-weight:800;letter-spacing:.25px;white-space:nowrap}.status-keep{background:#442934;color:#ffb3bc}.status-fusion{background:#453419;color:#ffda9b}.status-sell{background:#163b30;color:#9cf0c9}.status-ready{background:#193e34;color:#9cf0c9}.status-neutral{color:#c5d1e1;background:#253348}
+.rebirthRecipe{grid-column:1/-1;background:#101a27;border-left:2px solid #526981;border-radius:5px;padding:7px 9px;font-size:12px;line-height:1.45;color:#d5dfeb;overflow-wrap:anywhere}.rebirthRecipe b{font-size:10px;color:#a5b6ca;margin-right:6px;text-transform:uppercase;letter-spacing:.3px}
+.fusionUses{grid-column:1/-1;border-radius:8px;background:#101a27;padding:8px 10px;font-size:12px}.fusionUses>summary{color:var(--warn);font-weight:650}.fusionNeed{padding:10px 0;border-bottom:1px solid var(--line)}.fusionNeed:last-child{border-bottom:0}.fusionNeedTop{display:flex;align-items:center;justify-content:space-between;gap:6px}.fusionNeed .mini{margin-top:4px}.recipeLine{font-size:13px;color:#d3dfef;line-height:1.45;margin-top:5px;overflow-wrap:anywhere}
+.readiness{margin:5px 0 10px}.readyMeta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin-bottom:6px}.readyMeta strong{color:var(--text)}.bar,.dexProgress{height:6px;background:#2a3748;border-radius:99px;overflow:hidden}.bar i,.dexProgress i{display:block;height:100%;background:var(--good);border-radius:99px}.dexProgress{margin-top:9px}.bar i.inprogress,.dexProgress i{background:var(--accent)}
+.planSegment{display:grid;grid-template-columns:1fr 1fr;background:#111a26;border:1px solid var(--line);padding:4px;border-radius:10px;gap:4px;margin:10px 0}.planSegment button{border:0;background:none;color:var(--muted);font-weight:700;padding:10px 5px;font-size:13px;min-height:43px;border-radius:7px}.planSegment button.on{background:#26384c;color:var(--text);box-shadow:inset 0 -2px var(--accent)}
+.planLevel{padding:11px 13px;margin:9px 0}.planLevel summary{list-style:none;display:flex;justify-content:space-between;gap:7px;align-items:center;font-size:15px;font-weight:750}.planLevel summary::-webkit-details-marker{display:none}.planLevel summary::after{content:"›";font-size:20px;line-height:1;color:var(--muted)}.planLevel[open] summary::after{content:"⌄"}.planLevel summary .planLevelTitle{flex:1}.planLevel .rrow{padding:9px 0}.planLevel .rrow:last-child{padding-bottom:1px}.planLevel .readiness{margin-bottom:6px}
+.ingredientRow{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}.ingredientRow:last-child{border-bottom:0}.ingredientRow>span:first-child{flex:1;min-width:0;font-weight:650;overflow-wrap:anywhere}.stepper{display:flex;align-items:center;gap:6px;flex:none}.stepper button{width:42px;height:42px;border-radius:9px;border:1px solid #405069;background:#1d2b3d;color:var(--text);font-size:21px;line-height:1;font-weight:700}.stepper output{min-width:38px;text-align:center;font-size:13px;font-weight:750;font-variant-numeric:tabular-nums}.missingTable{display:grid;grid-template-columns:1fr auto;gap:7px 12px;font-size:13px;padding-top:9px}.missingTable b{font-variant-numeric:tabular-nums}
+.sellFilters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:11px 0}.sellFilter{min-height:54px;padding:5px 2px;border:1px solid var(--line);border-radius:9px;background:#152131;color:var(--muted);font-size:11px;font-weight:700}.sellFilter b{display:block;font-size:17px;color:var(--text);line-height:1.3}.sellFilter.on{border-color:var(--accent);color:var(--accent);background:#233143}.sellList{margin-top:12px}.sellItem{padding:10px 0;border-bottom:1px solid var(--line)}.sellItem:last-child{border:0;padding-bottom:0}.sellRow{display:flex;align-items:center;justify-content:space-between;gap:8px}.droidLink{background:none;border:0;text-align:left;color:var(--text);font-size:15px;font-weight:750;min-width:0;padding:5px 0;overflow-wrap:anywhere;flex:1}.droidLink:hover{text-decoration:underline;text-decoration-color:var(--accent)}.sellItem .rebirthRecipe{margin-top:5px}.sellItem .recipeLine{margin-top:3px;font-size:12px}
+.resultHead{display:flex;justify-content:space-between;align-items:center;gap:7px;margin-bottom:7px}.droid{font-size:23px;font-weight:800;letter-spacing:-.3px;overflow-wrap:anywhere}.pill{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:4px 8px;border-radius:5px;white-space:nowrap;font-weight:700}.verdict{padding:12px 13px;border-radius:9px;font-size:20px;font-weight:800;margin:10px 0 15px;line-height:1.4}.keep{background:#38252c;color:#ffb2bb;border-left:3px solid #e57d91}.fusionVerdict{background:#382e1d;color:#ffd899;border-left:3px solid #e2ac5b}.sell{background:#16372e;color:#9bf1ca;border-left:3px solid #66dfac}.row{display:grid;grid-template-columns:47px minmax(0,1fr) auto;gap:7px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.rb{font-size:13px;font-weight:750}.tier{font-weight:750}.future{font-size:12px;color:var(--muted);margin-top:3px}.tag{font-size:10px;font-weight:750;padding:4px 6px;border-radius:5px;background:#253448;color:#c7d4e4;white-space:nowrap}.next{border-left:2px solid var(--accent);padding-left:6px}.otherFusions{border-top:1px solid var(--line);padding:11px 0;margin-top:12px}.otherFusions summary{font-size:14px;font-weight:700}.searchMatch{border-top:1px solid var(--line);padding:7px 0}.searchMatch button{width:100%;text-align:left}
+.dexToolbar{display:flex;gap:5px;overflow-x:auto;padding:10px 0;scrollbar-width:none}.dexFilter{flex:none;background:#152131;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;font-weight:700;min-height:40px}.dexFilter.active{color:var(--accent);border-color:var(--accent);background:#1e2d3e}
+.dexGroup{margin:12px 0 0;border-top:1px solid var(--line);padding-top:10px}.dexGroup>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:14px;font-weight:800;padding:5px 0 9px}.dexGroup>summary::-webkit-details-marker{display:none}.dexGroupCount{color:var(--muted);font-size:11px;font-weight:600}
+.dexGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.dexTile{background:#0f1926;border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}.dexTile.complete{border-color:#56b797}.dexTile.partial{border-color:#8c754d}.dexTileHead{display:block;list-style:none;padding:8px}.dexTileHead::-webkit-details-marker{display:none}.dexArt{height:51px;border-radius:7px;display:flex;justify-content:center;align-items:center}.dexArt svg{height:43px;width:49px}.dexTitle{font-size:13px;font-weight:750;margin-top:7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dexSub{font-size:11px;color:var(--muted);margin-top:2px}.dexTile .rebirthRecipe{font-size:10px;margin-top:6px;padding:5px}.dexTile .rebirthRecipe b{display:block;font-size:9px}.dexTileBody{padding:0 8px 8px}.dexQuick{display:block;width:100%;padding:8px 4px;background:#1d2b3d;border:1px solid #405069;color:var(--text);border-radius:7px;font-weight:700;font-size:11px;min-height:38px;margin:5px 0}.dexRoleLabel{display:flex;align-items:center;gap:6px;font-size:11px}.dexRoleLabel select{background:#1d2b3d;color:var(--text);border:1px solid #405069;border-radius:6px;padding:4px;font-size:11px;max-width:72%}.dexVariants{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px 0}.dexVariants label,.ingredient{display:flex;align-items:center;gap:6px;color:var(--text);font-size:12px;min-height:26px;margin:0;overflow-wrap:anywhere}.dexTile .dexVariants{grid-template-columns:1fr;gap:3px}.dexTile .dexVariants label{font-size:11px}.dexTile .dexVariants input{width:17px;height:17px}.dexEmpty{color:var(--muted);padding:13px;text-align:center}
+.fusionRecipe{border-top:1px solid var(--line);padding:12px 0}.fusionRecipe .sectionTitle{font-size:16px}.fusionRecipe .ingredient{padding:5px 0}.scourgeRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.scourgeRow b{flex:1;min-width:95px}.scourgeRow label{margin:0;font-size:11px;display:flex;align-items:center;gap:4px}.scourgeRow .rebirthRecipe{flex-basis:100%}.scourgeRow .rebirthRecipe b{display:inline;min-width:0}
+@media(max-width:365px){.wrap{padding-left:9px;padding-right:9px}.progressDock{grid-template-columns:70px 40px minmax(78px,1fr) 60px;gap:4px;padding:6px}.progressDock .field,.progressDock .nextArrow{font-size:12px;padding:0 3px}.scopeControl{grid-template-columns:1fr;gap:3px}.card{padding:11px}.tabs{padding-left:4px;padding-right:4px}.tab{font-size:10px}.tag{font-size:9px}.stepper{gap:4px}.stepper button{width:39px}}
+@media(max-width:295px){.progressDock{grid-template-columns:1fr 44px 62px}.progressDock .pathField{grid-column:1/-1}.progressDock .prevArrow{grid-column:1/2}.progressDock .levelField{grid-column:2/3}.progressDock .nextArrow{grid-column:3/4}.collectionNav{grid-template-columns:repeat(2,1fr)}}
 
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:12px 0 14px}
-.tab{border:1px solid #30394e;background:#0b1020;color:#aeb7c8;border-radius:14px;padding:13px 8px;font-weight:950;letter-spacing:.4px}
-.tab.on{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
-.view{display:none}.view.on{display:block}
-.compact{padding:14px}.sectionTitle{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:950;font-size:19px;margin-bottom:5px}
-.mini{font-size:12px;color:var(--muted);font-weight:700}
-.rrow{display:grid;grid-template-columns:1.25fr .8fr 1.2fr;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
-.rrow:first-of-type{border-top:0}.rname{font-weight:950}.rtier{font-size:12px;color:var(--muted);font-weight:850}
-.action{text-align:right;font-weight:950}.action small{display:block;color:var(--muted);font-size:10px;font-weight:650;margin-top:2px}
-.navBtns{display:grid;grid-template-columns:.75fr 1.25fr;gap:9px;margin-top:12px}
-.navBtn{border:1px solid #30394e;background:#0b1020;color:#fff;border-radius:13px;padding:13px 8px;font-weight:950;font-size:15px}
-.navBtn.primary{background:var(--accent);border-color:var(--accent);color:#080b15}
-.searchCycle{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-.searchCycle b{color:var(--accent)}
-
-.tab{font-size:11px;padding:12px 3px}.dexEntry,.fusionRecipe{border-top:1px solid var(--line);padding:12px 0}.dexEntry summary{cursor:pointer;font-weight:850;display:flex;justify-content:space-between}.dexVariants{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;padding-top:12px}.dexVariants label,.ingredient{font-size:13px;display:block;padding:5px 0;color:#d9dfeb}.dexVariants input,.ingredient input{accent-color:var(--accent);width:17px;height:17px;vertical-align:middle}.fusionRecipe .sectionTitle{font-size:16px}.fusionRecipe input{accent-color:var(--accent)}
-@media(max-width:420px){.brand{font-size:29px}.controls{grid-template-columns:1fr}.row{grid-template-columns:65px 1fr auto}}
-
-/* Compact visual Droidex */
-.dexToolbar{display:flex;gap:6px;overflow-x:auto;padding:10px 0 12px;scrollbar-width:none}.dexFilter{flex:none;border:1px solid #35405b;border-radius:999px;background:#0b1020;color:#c4cde0;padding:9px 12px;font-size:12px;font-weight:800}.dexFilter.active{background:#382607;border-color:var(--accent);color:#ffb536}
-.dexProgress{height:8px;background:#252d40;border-radius:999px;overflow:hidden;margin:10px 0}.dexProgress>i{display:block;background:linear-gradient(90deg,#ff9900,#ffdc78);height:100%;border-radius:999px}
-.dexGroup{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.dexGroup>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:950;padding:5px 0 12px}.dexGroup>summary::-webkit-details-marker{display:none}
-.dexGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dexTile{border:1px solid #2c3751;background:#0c1121;border-radius:15px;overflow:hidden;min-width:0}.dexTile.complete{border-color:#45986b}.dexTile.partial{border-color:#7c6333}.dexTileHead{cursor:pointer;display:block;padding:9px;list-style:none}.dexTileHead::-webkit-details-marker{display:none}.dexArt{height:86px;border-radius:11px;background:radial-gradient(circle at 50% 32%,#35435e,#151c30 70%);display:flex;align-items:center;justify-content:center;position:relative}.dexTile:not(.partial):not(.complete) .dexArt{filter:saturate(.55);opacity:.78}.dexArt svg{height:78px;width:86px;filter:drop-shadow(0 7px 5px #0008)}.dexTitle{font-size:13px;font-weight:950;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:8px}.dexSub{font-size:11px;color:#9ca8c0;margin-top:2px}.dexTileBody{padding:0 9px 10px}.dexQuick{display:block;width:100%;padding:9px 4px;background:#202a40;border:1px solid #3b4761;color:white;border-radius:9px;font-weight:850;font-size:11px;margin:5px 0}.dexVariants{grid-template-columns:1fr 1fr;gap:6px}.dexVariants label{font-size:11px;letter-spacing:0;text-transform:none;margin:0}.dexVariants input{width:15px;height:15px}.dexEmpty{color:var(--muted);padding:15px;text-align:center}.dexGroupCount{color:#aab4c8;font-size:12px;font-weight:700}
-.dexRoleLabel{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#aab4c8;gap:6px;margin:7px 0}.dexRoleLabel select{background:#202a40;color:white;border:1px solid #3b4761;border-radius:7px;padding:5px;font-size:11px;max-width:75%}body{background:#080d18}.wrap{padding-bottom:110px}.tabs{position:fixed!important;bottom:0;left:0;right:0;top:auto!important;z-index:20;display:grid!important;grid-template-columns:repeat(3,1fr);gap:5px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#101827;border-top:1px solid #334155}.tab{font-size:11px!important;padding:10px 4px!important}.card{border-radius:18px;background:#121c2c;border-color:#26354a}.dexArt{height:48px}.dexArt svg{max-height:43px}.scourgeRow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #30334b}.scourgeRow b{flex:1;min-width:100px;color:#c4a5ff}.scourgeRow label{font-size:12px}.brand{letter-spacing:.08em}.rebirthRecipe{grid-column:1/-1;background:rgba(128,145,180,.09);border-left:2px solid var(--accent);border-radius:6px;padding:8px 10px;font-size:12px;line-height:1.5;color:var(--muted)}.rebirthRecipe b{display:block;color:var(--accent);font-size:10px;letter-spacing:.07em;margin-bottom:2px}.fusionUses{grid-column:1/-1;border:1px solid #38445c;border-radius:9px;padding:7px 10px}.fusionNeed{padding:9px 0;border-bottom:1px solid var(--line)}.fusionNeed:last-child{border-bottom:0}.fusionNeedTop{display:flex;align-items:center;justify-content:space-between;gap:6px}.recipeLine{font-size:13px;color:#c9d4e7;line-height:1.5;margin-top:5px;overflow-wrap:anywhere}.fusionUses .recipeLine{font-size:12px}.fusionNeed .mini{margin-top:4px}.otherFusions{border-top:1px solid var(--line);padding:12px 0;margin-top:12px}.otherFusions summary{cursor:pointer;font-weight:800}.searchMatch{padding:8px 0;border-top:1px solid var(--line)}.searchMatch button{width:100%;text-align:left}.dexTile .rebirthRecipe{margin-top:8px;font-size:10px;padding:5px;overflow-wrap:anywhere}.dexTile .rebirthRecipe b{font-size:9px}.scourgeRow .rebirthRecipe{flex-basis:100%}.scourgeRow .rebirthRecipe b{color:var(--accent)}.action{font-size:12px;overflow-wrap:anywhere}.rtier{overflow-wrap:anywhere}.navBtn:disabled{cursor:default}.rname{overflow-wrap:anywhere}
-/* Shared progress control. One compact row, kept within reach on long lists. */
-.progressDock{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;margin:10px 0 12px;padding:8px;background:#121c2c;border:1px solid #35445c;border-radius:14px;box-shadow:0 8px 18px #0006;display:grid;grid-template-columns:minmax(74px,.88fr) 44px minmax(96px,1.2fr) minmax(62px,.7fr);gap:6px;align-items:center}
-.progressDock .field,.progressDock .navBtn{height:44px;min-width:0;margin:0;padding:0 6px;font-size:14px;font-weight:850;border-radius:9px;white-space:nowrap}
-.progressDock .field{width:100%;color:#fff}
-.progressDock .prevArrow{font-size:25px;line-height:1}
-.progressDock .nextArrow{font-size:14px;padding:0 5px}
-.progressDock .navBtn:disabled{opacity:.38}
-.progressDock .pathField{color:var(--accent);border-color:var(--accent)}
-.progressDock .levelField{text-align:center}
-.progressDock .navBtn:focus-visible,.progressDock .field:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.scopeControl{margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:8px;align-items:center}
-.scopeControl label{margin:0;letter-spacing:.3px;line-height:1.35}
-.scopeControl .field{padding:10px 6px;font-size:13px;min-width:0}
-@media(max-width:365px){.progressDock{grid-template-columns:74px 41px minmax(76px,1fr) 60px;padding:6px;gap:4px}.progressDock .field{font-size:12px;padding:0 3px}.progressDock .nextArrow{font-size:12px}.scopeControl{grid-template-columns:1fr}.scopeControl .field{font-size:15px}}
-@media(max-width:310px){.progressDock{grid-template-columns:1fr 44px 1fr 62px}.progressDock .pathField{grid-column:1/-1}.progressDock .prevArrow{grid-column:1/2}.progressDock .levelField{grid-column:2/4}.progressDock .nextArrow{grid-column:4/5}}
+.searchPathChoice{display:grid;grid-template-columns:1fr 1fr;background:#101a27;border:1px solid var(--line);border-radius:10px;padding:4px;gap:4px;margin-top:12px}.searchPathChoice button{border:0;border-radius:7px;background:transparent;color:var(--muted);font-size:13px;font-weight:750;min-height:43px;padding:8px 4px}.searchPathChoice button.on{color:var(--text);background:#26384c;box-shadow:inset 0 -2px var(--accent)}
+.searchPathCard{padding:10px 13px}.searchPathCard>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:7px;min-height:40px;font-size:16px;font-weight:800;cursor:pointer}.searchPathCard>summary::-webkit-details-marker{display:none}.searchPathCard>summary:after{content:"›";color:var(--muted);font-size:20px;line-height:1}.searchPathCard[open]>summary:after{content:"⌄"}.pathTitle{display:flex;align-items:center;gap:7px;min-width:0;flex:1}.pathDot{height:9px;width:9px;flex:none;border-radius:50%;background:var(--pathcolor)}.pathCount{font-size:11px;color:var(--muted);font-weight:650;text-align:right;flex:none}.searchPathCard.currentPath{border-color:var(--accent)}.currentPathNote{font-size:10px;color:var(--accent);font-weight:700;display:block}.pathSectionLabel{font-size:11px;color:var(--muted);font-weight:750;margin:9px 0 4px;text-transform:uppercase;letter-spacing:.3px}.pathReqLine{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:6px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}.pathReqLine:last-child{border-bottom:0}.pathReqLine .rb{font-size:12px}.pathFusionLine{padding:8px 0;border-bottom:1px solid var(--line)}.pathFusionLine:last-child{border-bottom:0}.pathFusionLine .recipeLine{font-size:12px}.pathReqLine.past,.pathFusionLine.past{opacity:.73}.pathReqLine.past .variant{color:var(--muted)}.currentCheckLabel{font-size:12px;font-weight:700;color:var(--muted);margin:10px 0 -4px}.noPathNeed{color:var(--muted);font-size:13px;margin:4px 0 8px}.pathResultsTitle{font-size:17px;font-weight:800;margin-top:17px}.pathResultsHint{margin:3px 0 9px}
+@media(max-width:365px){.searchPathCard{padding:9px}.pathCount{font-size:10px}.pathReqLine{grid-template-columns:42px minmax(0,1fr) auto}.searchPathChoice button{font-size:12px}}
 </style>
 </head>
 <body><div class="wrap">
-<div class="brand">REBIRTH HELPER</div><div class="sub">DROID TYCOON</div>
-<div class="tabs">
- <button class="tab on" id="rebirthTab" onclick="showView('rebirth')">REBIRTH</button>
- <button class="tab" id="searchTab" onclick="showView('search')">SEARCH</button><button class="tab" id="droidexTab" onclick="showView('droidex')">DROIDEX</button><button class="tab" id="fusionTab" onclick="showView('fusion')">FUSIONS</button>
-<button class="tab" id="scourgeTab" onclick="showView('scourge')">SCOURGE</button><button class="tab" id="settingsTab" onclick="showView('settings')">SETTINGS</button></div>
+<header class="appHeader"><img class="appMark" src="icon-192.png" alt=""><div><div class="brand">Droid Rebirth Helper</div><div class="sub">Droid Tycoon</div></div></header>
+<nav class="tabs" aria-label="Main navigation"><div class="tabsInner">
+ <button type="button" class="tab on" id="rebirthTab" aria-current="page" onclick="showView('rebirth')">Rebirth</button>
+ <button type="button" class="tab" id="searchTab" onclick="showView('search')">Search</button>
+ <button type="button" class="tab" id="plannerTab" onclick="showView('planner')">Planner</button>
+ <button type="button" class="tab" id="sellTab" onclick="showView('sell')">Sell check</button>
+ <button type="button" class="tab" id="moreTab" onclick="showMore()">More</button>
+</div></nav>
 
 <div class="progressDock" id="progressDock" role="group" aria-label="Shared path and rebirth progress">
  <select id="cycleSelect" class="field pathField" aria-label="Super Rebirth path" onchange="setCycle(this.value)"></select>
@@ -74,25 +63,49 @@ input.field{font-size:18px}.cyclebar{display:flex;gap:7px;margin:14px 0 4px}.cy{
  <select id="rebirthSelect" class="field levelField" aria-label="Selected rebirth" onchange="jumpRebirth(this.value)"></select>
  <button type="button" class="navBtn primary nextArrow" id="nextBtn" onclick="moveRebirth(1)" aria-label="Next rebirth">NEXT ›</button>
 </div>
+<nav id="collectionNav" class="collectionNav" aria-label="More tools" hidden>
+ <button class="subTab" id="droidexTab" onclick="showView('droidex')">Droidex</button>
+ <button class="subTab" id="fusionTab" onclick="showView('fusion')">Fusions</button>
+ <button class="subTab" id="scourgeTab" onclick="showView('scourge')">Scourge</button>
+ <button class="subTab" id="settingsTab" onclick="showView('settings')">Settings</button>
+</nav>
 <div id="rebirthView" class="view on">
  <div class="card compact" id="currentPanel"></div>
  <div class="card compact" id="nextPanel"></div>
 </div>
 
+<section id="plannerView" class="view">
+ <h1 class="pageTitle">Preparation</h1><p class="pageSub">Plan your current and next five rebirths.</p>
+ <div class="planSegment" role="group" aria-label="Planner type">
+  <button type="button" id="planLevelsBtn" class="on" onclick="setPlanMode('levels')" aria-pressed="true">Rebirth checklist</button>
+  <button type="button" id="planIngredientsBtn" onclick="setPlanMode('ingredients')" aria-pressed="false">Fusion ingredients</button>
+ </div><div id="planContent"></div>
+</section>
+<section id="sellView" class="view">
+ <h1 class="pageTitle">Sell check</h1><p class="pageSub" id="sellContext"></p>
+ <div class="card">
+  <label for="sellSearch">Filter known droids</label><input id="sellSearch" class="field" placeholder="Search any droid…" oninput="sellSearchChanged()">
+  <div class="scopeControl"><label for="sellScope">Check requirements</label><select id="sellScope" class="field" onchange="setSellScope(this.value)"><option value="include">Including this rebirth</option><option value="after">After this rebirth</option></select></div>
+  <div id="sellFilters" class="sellFilters"></div>
+  <p class="hint" style="margin:6px 0">Sell means no remaining known direct or fusion requirement on this path. Not a live inventory; other paths, collections, income and Scourge are not included.</p>
+  <div id="sellList" class="sellList"></div>
+ </div>
+</section>
 <div id="droidexView" class="view"><div class="card"><div class="sectionTitle">MY DROIDEX</div><p class="hint">Tap a droid to see its variants. Your collection stays saved on this device.</p><input id="dexSearch" class="field" placeholder="Search droids…" oninput="renderDex()"><div class="dexToolbar" id="dexFilters"></div><div id="dexStats" class="hint" style="margin:8px 0 14px"></div><div id="dexList"></div></div></div>
 <div id="fusionView" class="view"><div class="card"><div class="sectionTitle">FUSION RECIPES</div><p class="hint">Tick ingredients you have and record each variant you have fused.</p><label for="fusionSearch" style="display:block;margin:14px 0 7px">Find a fusion or search by ingredient</label><input id="fusionSearch" class="field" list="fusionIngredients" placeholder="Type a droid, e.g. Gonk, ARG, R7…" autocomplete="off" oninput="renderFusionMatches()"><datalist id="fusionIngredients"></datalist><div id="fusionMatches" aria-live="polite"></div><label class="ingredient"><input type="checkbox" id="fusionIncomplete" onchange="renderFusions()"> Show incomplete fusions only</label><div id="fusionList"></div></div></div>
-<div id="searchView" class="view">
+<div id="searchView" class="view"><h1 class="pageTitle">Droid search</h1>
  <div class="card">
   <div><label for="search">Find a droid</label><input id="search" class="field" list="droids" placeholder="e.g. R7, Loadlifter, LOW-MO…" autocomplete="off"><datalist id="droids"></datalist></div>
   <div style="margin-top:12px"><label for="owned">Variant you have</label><select id="owned" class="field"></select></div>
-  <div class="scopeControl"><label for="searchScope">Keep / sell check</label><select id="searchScope" class="field" onchange="setSearchScope(this.value)"><option value="after">After this rebirth</option><option value="include">Including this rebirth</option></select></div>
+  <div class="searchPathChoice" role="group" aria-label="Search paths"><button type="button" id="allPathsBtn" onclick="setSearchPathMode('all')" aria-pressed="true" class="on">All 6 paths</button><button type="button" id="currentPathBtn" onclick="setSearchPathMode('current')" aria-pressed="false">Current path</button></div>
+  <div class="scopeControl"><label for="searchScope">Current path keep / sell</label><select id="searchScope" class="field" onchange="setSearchScope(this.value)"><option value="after">After this rebirth</option><option value="include">Including this rebirth</option></select></div>
  </div>
  <div id="result"></div>
 </div>
 
-<div id="scourgeView" class="view"><div class="card"><div class="sectionTitle">SCOURGEDEX</div><p class="hint">Track owned and handed-in droids separately. Candidate list is drawn from the Droidex, not a verified Scourge roster.</p><label>Prestige resets <input type="number" min="0" id="prestige" class="field" onchange="localStorage.setItem('scourgePrestige',this.value)"></label><label>Active Scourge droids <input type="number" min="0" id="activeScourge" class="field" onchange="localStorage.setItem('scourgeActive',this.value)"></label><p class="hint">Hive Mind bonus rates and rewards are not verified in this build.</p><input id="scourgeSearch" class="field" placeholder="Find a droid" oninput="renderScourge()"><div id="scourgeList"></div></div></div><div id="settingsView" class="view"><div class="card"><div class="sectionTitle">BACKUP & RESTORE</div><p>Save a copy of your collection before clearing browser data.</p><button class="navBtn" onclick="backup()">EXPORT BACKUP</button><input type="file" accept=".json" onchange="restore(this.files[0])" class="field"></div></div><div class="small">Fan-made helper · v22. KEEP includes later direct requirements and known fusion ingredients for this path. SELL means no remaining known requirement in this path; it does not account for collection, income, other paths or Scourge. Fusion variants shown are the required finished droid, not a guarantee of ingredient variant eligibility.</div>
+<div id="scourgeView" class="view"><div class="card"><div class="sectionTitle">SCOURGEDEX</div><p class="hint">Track owned and handed-in droids separately. Candidate list is drawn from the Droidex, not a verified Scourge roster.</p><label>Prestige resets <input type="number" min="0" id="prestige" class="field" onchange="localStorage.setItem('scourgePrestige',this.value)"></label><label>Active Scourge droids <input type="number" min="0" id="activeScourge" class="field" onchange="localStorage.setItem('scourgeActive',this.value)"></label><p class="hint">Hive Mind bonus rates and rewards are not verified in this build.</p><input id="scourgeSearch" class="field" placeholder="Find a droid" oninput="renderScourge()"><div id="scourgeList"></div></div></div><div id="settingsView" class="view"><div class="card"><div class="sectionTitle">BACKUP & RESTORE</div><p>Save a copy of your collection before clearing browser data.</p><button class="navBtn" onclick="backup()">EXPORT BACKUP</button><input type="file" accept=".json" onchange="restore(this.files[0])" class="field"></div></div><div class="small">Fan-made helper · v24. KEEP includes later direct requirements and known fusion ingredients for this path. SELL means no remaining known requirement in this path; it does not account for collection, income, other paths or Scourge. Fusion variants shown are the required finished droid, not a guarantee of ingredient variant eligibility.</div>
 </div>
-<script src="data.js?v=22"></script>
+<script src="data.js?v=24"></script>
 <script>
 const TIER=["DEFAULT","GOLD","DIAMOND","RAINBOW","BESKAR","GALACTIC","STELLAR"];
 const MAX_RB=55;
@@ -101,13 +114,15 @@ let cycle=+(localStorage.cycle||1), current=+(localStorage.rb??localStorage.sear
 cycle=REBIRTH_DATA[cycle]?cycle:1;
 current=Math.max(1,Math.min(MAX_RB,Number.isFinite(current)?Math.trunc(current):1));
 let searchScope=localStorage.searchScope==="include"?"include":"after";
+let searchPathMode=localStorage.searchPathMode24==="current"?"current":"all";
+let lastAllQuery="";
 if(localStorage.rb==null&&localStorage.searchRb==="0")searchScope="include";
 let activeView="rebirth";
 function searchCutoff(){return searchScope==="include"?current-1:current}
 function saveProgress(){localStorage.cycle=String(cycle);localStorage.rb=String(current);localStorage.searchRb=String(current);localStorage.searchScope=searchScope}
 saveProgress();
 const $=s=>document.querySelector(s), esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function rows(){return REBIRTH_DATA[cycle]}
+function rows(path=cycle){return REBIRTH_DATA[path]||[]}
 function nameKey(n){
  const k=String(n).toUpperCase().replace(/[^A-Z0-9]/g,"");
  return ({LOMO:"LOWMO",AXIPOD:"AXLPOD",EG5B:"EG58",EGG:"ECG",SRVO:"SRV0"})[k]||k;
@@ -122,11 +137,11 @@ function recipeText(r){
 }
 function allNames(){return dexNames()}
 const pathIndexes=new Map();
-function pathIndex(){
- if(pathIndexes.has(cycle))return pathIndexes.get(cycle);
+function pathIndex(path=cycle){
+ path=Number(path);if(pathIndexes.has(path))return pathIndexes.get(path);
  const direct=new Map(), fusion=new Map();
  const add=(map,key,item)=>{if(!map.has(key))map.set(key,[]);map.get(key).push(item)};
- for(const r of rows())for(const x of r.reqs){
+ for(const r of rows(path))for(const x of r.reqs){
    add(direct,nameKey(x.name),{...x,rb:r.rb});
    const recipe=recipeFor(x.name);
    if(recipe){
@@ -135,13 +150,13 @@ function pathIndex(){
      }
    }
  }
- const index={direct,fusion};pathIndexes.set(cycle,index);return index;
+ const index={direct,fusion};pathIndexes.set(path,index);return index;
 }
-function requirements(name){return pathIndex().direct.get(nameKey(name))||[]}
-function fusionNeeds(name,afterRb){return (pathIndex().fusion.get(nameKey(name))||[]).filter(x=>x.rb>afterRb)}
-function keepSellFor(name,afterRb){
- const direct=requirements(name).filter(x=>x.rb>afterRb);
- const fusion=fusionNeeds(name,afterRb);
+function requirements(name,path=cycle){return pathIndex(path).direct.get(nameKey(name))||[]}
+function fusionNeeds(name,afterRb,path=cycle){return (pathIndex(path).fusion.get(nameKey(name))||[]).filter(x=>x.rb>afterRb)}
+function keepSellFor(name,afterRb,path=cycle){
+ const direct=requirements(name,path).filter(x=>x.rb>afterRb);
+ const fusion=fusionNeeds(name,afterRb,path);
  const levels=[...direct,...fusion].map(x=>x.rb).sort((a,b)=>a-b);
  return {keep:levels.length>0,label:direct.length?"KEEP":fusion.length?"KEEP FOR FUSION":"SELL",detail:direct.length?"Direct • RB "+direct[0].rb:fusion.length?"Fusion • RB "+fusion[0].rb:"No later known need",direct,fusion,first:levels[0],last:levels.at(-1)};
 }
@@ -152,25 +167,31 @@ function tierStatus(owned,required){
  if(owned==="KYBER WHITE"||rank>=0)return "UPGRADE";
  return "CHECK COLOUR";
 }
-function fusionNeedMarkup(f){return `<div class="fusionNeed"><div class="fusionNeedTop"><b>${esc(f.name)}</b><span class="tag">RB ${f.rb}</span></div><div class="mini">Keep ${f.count} cop${f.count===1?"y":"ies"} · Target: ${esc(f.tier)}</div><div class="recipeLine">${recipeText(f.recipe)}</div></div>`}
+function fusionNeedMarkup(f){return `<div class="fusionNeed"><div class="fusionNeedTop"><b>${esc(f.name)}</b><span class="tag">RB ${f.rb}</span></div><div class="mini">Keep ${f.count} cop${f.count===1?"y":"ies"} · Target: ${variantBadge(f.tier)}</div><div class="recipeLine">${recipeText(f.recipe)}</div></div>`}
+let moreView="droidex";
+function showMore(){showView(moreView)}
 function showView(v){
+ const main=["rebirth","search","planner","sell"],more=["droidex","fusion","scourge","settings"];
+ if(!main.includes(v)&&!more.includes(v))return;
  if(activeView!==v){activeView=v;window.scrollTo(0,0)}
- $("#rebirthView").classList.toggle("on",v==="rebirth"); $("#searchView").classList.toggle("on",v==="search");
- $("#rebirthTab").classList.toggle("on",v==="rebirth"); $("#searchTab").classList.toggle("on",v==="search");
- for(const name of ["droidex","fusion","scourge","settings"]){$("#"+name+"View").classList.toggle("on",v===name);$("#"+name+"Tab").classList.toggle("on",v===name)}
- if(v==="search")render(); if(v==="scourge")renderScourge(); if(v==="droidex")renderDex(); if(v==="fusion")renderFusions();
+ const isMore=more.includes(v);if(isMore)moreView=v;
+ for(const name of [...main,...more]){$("#"+name+"View").classList.toggle("on",name===v);$("#"+name+"Tab").classList.toggle("on",name===v)}
+ $("#moreTab").classList.toggle("on",isMore);$("#collectionNav").hidden=!isMore;
+ for(const name of [...main,...more,"more"]){const button=$("#"+name+"Tab");if(name===v||name==="more"&&isMore)button.setAttribute("aria-current","page");else button.removeAttribute("aria-current")}
+ if(v==="rebirth")renderRebirth();if(v==="search")render();if(v==="planner")renderPlanner();if(v==="sell")renderSell();
+ if(v==="scourge")renderScourge();if(v==="droidex")renderDex();if(v==="fusion")renderFusions();
 }
 function setCycle(n){
  n=Number(n);if(!REBIRTH_DATA[n])return;
- cycle=n;saveProgress();renderRebirth();render();
+ cycle=n;saveProgress();renderRebirth();render();refreshProgressExtras();
 }
 function moveRebirth(delta){
  jumpRebirth(current+delta);
- if(activeView==="rebirth"||activeView==="search")window.scrollTo(0,0);
+ if(["rebirth","search","planner","sell"].includes(activeView))window.scrollTo(0,0);
 }
 function jumpRebirth(value){
  const n=Number(value);if(!Number.isFinite(n))return;
- current=Math.max(1,Math.min(MAX_RB,Math.trunc(n)));saveProgress();renderRebirth();render();
+ current=Math.max(1,Math.min(MAX_RB,Math.trunc(n)));saveProgress();renderRebirth();render();refreshProgressExtras();
 }
 function setSearchScope(value){
  searchScope=value==="include"?"include":"after";$("#searchScope").value=searchScope;saveProgress();render();
@@ -180,33 +201,63 @@ function rebirthRecipe(name){
  if(!recipe)return "";
  return `<div class="rebirthRecipe"><b>FUSION RECIPE</b>${recipeText(recipe)}</div>`;
 }
-function reqRows(rb,withActions){
+function reqRows(rb,withActions,openUses=new Set()){
  const r=rows().find(x=>x.rb===rb); if(!r)return "";
  return r.reqs.map(x=>{
    const s=keepSellFor(x.name,rb);
-   return `<div class="rrow"><div><div class="rname">${esc(x.name)}</div></div><div class="rtier">${x.tier}</div>${withActions?`<div class="action" style="color:${s.keep?'var(--bad)':'var(--good)'}">${s.label}<small>${s.detail}</small></div>`:`<div class="action"><span class="tag">RB ${rb}</span></div>`}${rebirthRecipe(x.name)}${withActions&&s.fusion.length?`<div class="fusionUses"><div class="mini">Keep for later fusions</div>${s.fusion.map(fusionNeedMarkup).join("")}</div>`:""}</div>`;
+   return `<div class="rrow"><div><div class="rname">${esc(x.name)}</div><div class="rtier">${variantBadge(x.tier)}</div></div>${readyCheckbox(rb,x)}${withActions?`<div class="action">${statusBadge(s)}<small>${s.detail}</small></div>`:""}${rebirthRecipe(x.name)}${withActions&&s.fusion.length?`<details class="fusionUses" data-rebirth-use="${esc(prepKey(rb,x))}" ${openUses.has(prepKey(rb,x))?"open":""}><summary>Used in ${s.fusion.length} later fusion${s.fusion.length===1?"":"s"}</summary>${s.fusion.map(fusionNeedMarkup).join("")}</details>`:""}</div>`;
  }).join("");
 }
 function renderRebirth(){
+ const openUses=new Set([...document.querySelectorAll("[data-rebirth-use][open]")].map(e=>e.dataset.rebirthUse));
  document.documentElement.style.setProperty("--accent",COLORS[cycle]);
  $("#cycleSelect").innerHTML=[1,2,3,4,5,6].map(n=>`<option value="${n}" ${n===cycle?'selected':''}>Path ${n}</option>`).join("");
  $("#cycleSelect").value=String(cycle);
  $("#rebirthSelect").innerHTML=Array.from({length:MAX_RB},(_,i)=>`<option value="${i+1}" ${i+1===current?'selected':''}>RB ${i+1} / ${MAX_RB}</option>`).join("");
  $("#rebirthSelect").value=String(current);
  $("#searchScope").value=searchScope;
- $("#currentPanel").innerHTML=`<div class="sectionTitle"><span>CURRENT · REBIRTH ${current}</span><span class="mini">Cycle ${cycle}</span></div><div class="mini" style="margin-bottom:8px">What you need now — and what to do afterwards</div>${reqRows(current,true)}`;
+ $("#currentPanel").innerHTML=`<div class="sectionTitle"><span>Rebirth ${current}</span><span class="mini">Current · Path ${cycle}</span></div>${readinessMarkup(current)}<p class="mini" style="margin:0 0 8px">Keep / sell advice is for after this rebirth.</p>${reqRows(current,true,openUses)}`;
  if(current<MAX_RB){
    $("#nextPanel").style.display="";
-   $("#nextPanel").innerHTML=`<div class="sectionTitle"><span>NEXT · REBIRTH ${current+1}</span></div><div class="mini" style="margin-bottom:8px">Get these ready next</div>${reqRows(current+1,false)}`;
+   $("#nextPanel").innerHTML=`<div class="sectionTitle"><span>Rebirth ${current+1}</span><span class="mini">Next</span></div>${readinessMarkup(current+1)}${reqRows(current+1,false)}`;
  }else{
    $("#nextPanel").style.display=""; $("#nextPanel").innerHTML=`<div class="sectionTitle"><span>FINAL REBIRTH</span></div><div class="mini">Rebirth ${MAX_RB} is the final rebirth in this cycle.</div>`;
  }
  $("#prevBtn").disabled=current===1; $("#prevBtn").style.opacity=current===1?".4":"1";
  $("#nextBtn").disabled=current===MAX_RB; $("#nextBtn").style.opacity=current===MAX_RB?".4":"1";
 }
+function setSearchPathMode(value){
+ searchPathMode=value==="current"?"current":"all";localStorage.searchPathMode24=searchPathMode;render();
+}
+function allPathRequirements(name){
+ return Object.keys(REBIRTH_DATA).map(Number).sort((a,b)=>a-b).map(path=>({
+   path,direct:requirements(name,path),fusion:fusionNeeds(name,0,path)
+ }));
+}
+function searchPathCard(p,owned,cutoff,open){
+ const active=p.path===cycle, direct=p.direct, fusion=p.fusion;
+ const heading=`<summary><span class="pathTitle"><i class="pathDot" style="--pathcolor:${COLORS[p.path]}" aria-hidden="true"></i><span>Path ${p.path}${active?'<span class="currentPathNote">Your current path</span>':""}</span></span><span class="pathCount">${direct.length} direct · ${fusion.length} fusion</span></summary>`;
+ const directRows=direct.length?`<div class="pathSectionLabel">Direct rebirth requirements</div>${direct.map(x=>{
+  const passed=active&&x.rb<=cutoff;
+  return `<div class="pathReqLine ${passed?"past":""}"><div class="rb">RB ${x.rb}</div><div>${variantBadge(x.tier)}</div>${active?`<span class="tag">${passed?"PASSED":tierStatus(owned,x.tier)}</span>`:""}</div>`;
+ }).join("")}`:"";
+ const fusionRows=fusion.length?`<div class="pathSectionLabel">Needed as a fusion ingredient</div>${fusion.map(f=>{
+   const passed=active&&f.rb<=cutoff;
+   return `<div class="pathFusionLine ${passed?"past":""}"><div class="fusionNeedTop"><b>${esc(f.name)}</b><span class="tag">RB ${f.rb}${passed?" · PASSED":""}</span></div><div class="mini">${f.count} cop${f.count===1?"y":"ies"} · Target: ${variantBadge(f.tier)}</div><div class="recipeLine">${recipeText(f.recipe)}</div></div>`;
+ }).join("")}`:"";
+ return `<details data-search-path="${p.path}" class="card searchPathCard ${active?"currentPath":""}" ${open?"open":""}>${heading}${directRows||fusionRows?directRows+fusionRows:'<div class="noPathNeed">No known direct or fusion requirement on this path.</div>'}</details>`;
+}
+function renderAllPaths(exact,s,owned,cutoff,verdict){
+ const paths=allPathRequirements(exact),others=paths.filter(p=>p.path!==cycle&&(p.direct.length||p.fusion.length)),used=new Set(paths.flatMap(p=>p.fusion.map(f=>nameKey(f.name)))),optional=usesFor(exact).filter(r=>!used.has(nameKey(r[1])));
+ const existing=[...document.querySelectorAll("[data-search-path]")],same=lastAllQuery===nameKey(exact)&&existing.length>0,opened=new Set(existing.filter(el=>el.open).map(el=>Number(el.dataset.searchPath)));
+ lastAllQuery=nameKey(exact);
+ $("#result").innerHTML=`<div class="card"><div class="resultHead"><div class="droid">${esc(exact)}</div><div class="pill">ALL 6 PATHS</div></div>${rebirthRecipe(exact)}<div class="currentCheckLabel">KEEP / SELL · CURRENT PATH ${cycle} ONLY</div><div class="verdict ${s.direct.length?"keep":s.fusion.length?"fusionVerdict":"sell"}">${s.label}<div style="font-size:12px;font-weight:650;margin-top:4px">${verdict}</div></div>${!s.keep&&others.length?`<p class="hint">Also needed on ${others.length===1?"path "+others[0].path:"paths "+others.map(p=>p.path).join(", ")}. The sell advice applies only to your current path.</p>`:""}<div class="mini">Matching variants are shown for your current path. Other paths show every rebirth from 1 to 55 without applying your current progress.</div></div><div class="pathResultsTitle">Requirements by path</div><p class="hint pathResultsHint">Tap any path to collapse or expand it. Fusion variants are targets, not guaranteed ingredient variants.</p>${paths.map(p=>searchPathCard(p,owned,cutoff,!same||opened.has(p.path))).join("")}${optional.length?`<details class="card otherFusions"><summary>Other known fusions (${optional.length})</summary><p class="hint">Not required on any of the six known paths. You may still want them for your collection.</p>${optional.map(r=>`<div class="fusionNeed"><b>${esc(r[1])}</b><div class="recipeLine">${recipeText(r)}</div></div>`).join("")}</details>`:""}<p class="hint">Different Kyber colours are marked CHECK COLOUR unless they match exactly. Check the game before selling; this is not live inventory.</p>`;
+}
 function render(){
+ $("#allPathsBtn").classList.toggle("on",searchPathMode==="all");$("#currentPathBtn").classList.toggle("on",searchPathMode==="current");
+ $("#allPathsBtn").setAttribute("aria-pressed",String(searchPathMode==="all"));$("#currentPathBtn").setAttribute("aria-pressed",String(searchPathMode==="current"));
  const q=$("#search")?.value.trim()||"";
- if(!q){$("#result").innerHTML=`<div class="card empty">Search any known droid. See direct requirements, future fusion recipes and what to keep for your selected rebirth.</div>`;return}
+ if(!q){$("#result").innerHTML=`<div class="card empty">Search any known droid to see its direct rebirth requirements and fusion uses on all six paths.</div>`;return}
  const names=allNames(), key=nameKey(q);
  let exact=names.find(n=>nameKey(n)===key), matches=key?names.filter(n=>nameKey(n).includes(key)):[];
  if(!exact&&matches.length===1)exact=matches[0];
@@ -216,9 +267,11 @@ function render(){
  const searchCurrent=searchCutoff(),s=keepSellFor(exact,searchCurrent),req=requirements(exact),owned=$("#owned").value;
  const when=searchScope==="include"?"Including rebirth "+current:"After rebirth "+current;
  const verdict=s.keep?`${when}, keep for ${s.direct.length?"direct requirements":""}${s.direct.length&&s.fusion.length?" and ":""}${s.fusion.length?"fusion ingredients":""}. Next use: RB ${s.first}. Last use: RB ${s.last}.`:`${when}, no remaining direct requirement or known required fusion in this path.`;
- const rowsHtml=req.map(x=>{const passed=x.rb<=searchCurrent,isNext=s.direct.length&&x.rb===s.direct[0].rb;return `<div class="row ${isNext?'next':''}"><div class="rb">RB ${x.rb}</div><div><div class="tier">${esc(x.tier)}</div><div class="future">${passed?"Passed":isNext?"Next direct requirement":"Later this path"}</div></div><div class="tag">${passed?"DONE":tierStatus(owned,x.tier)}</div></div>`}).join("");
+ if(searchPathMode==="all"){renderAllPaths(exact,s,owned,searchCurrent,verdict);return}
+ lastAllQuery="";
+ const rowsHtml=req.map(x=>{const passed=x.rb<=searchCurrent,isNext=s.direct.length&&x.rb===s.direct[0].rb;return `<div class="row ${isNext?'next':''}"><div class="rb">RB ${x.rb}</div><div><div class="tier">${variantBadge(x.tier)}</div><div class="future">${passed?"Passed":isNext?"Next direct requirement":"Later this path"}</div></div><div class="tag">${passed?"DONE":tierStatus(owned,x.tier)}</div></div>`}).join("");
  const optional=usesFor(exact).filter(r=>!s.fusion.some(f=>nameKey(f.name)===nameKey(r[1])));
- $("#result").innerHTML=`<div class="card"><div class="resultHead"><div class="droid">${esc(exact)}</div><div class="pill">CYCLE ${cycle}</div></div>${rebirthRecipe(exact)}<div class="verdict ${s.keep?"keep":"sell"}">${s.label}<div style="font-size:12px;font-weight:650;margin-top:4px">${verdict}</div></div><div class="sectionTitle">Direct requirements</div>${rowsHtml||'<p class="hint">Not directly required in this path.</p>'}<div class="sectionTitle" style="margin-top:18px">Required fusions</div>${s.fusion.length?s.fusion.map(fusionNeedMarkup).join("")+'<p class="hint">Target is the finished fusion variant. Keep ingredients until the fusion is made; check eligible ingredient variants in game.</p>':'<p class="hint">No remaining required fusions use this droid.</p>'}${optional.length?`<details class="otherFusions"><summary>Other known fusions (${optional.length})</summary><p class="hint">Not required in the selected range for this path. You may still want them for your collection.</p>${optional.map(r=>`<div class="fusionNeed"><b>${esc(r[1])}</b><div class="recipeLine">${recipeText(r)}</div></div>`).join("")}</details>`:""}<p class="hint">Different active Kyber colours are marked CHECK COLOUR unless they match exactly. Check the game before selling; collection, income and other paths are not included.</p></div>`;
+ $("#result").innerHTML=`<div class="card"><div class="resultHead"><div class="droid">${esc(exact)}</div><div class="pill">CYCLE ${cycle}</div></div>${rebirthRecipe(exact)}<div class="verdict ${s.direct.length?"keep":s.fusion.length?"fusionVerdict":"sell"}">${s.label}<div style="font-size:12px;font-weight:650;margin-top:4px">${verdict}</div></div><div class="sectionTitle">Direct requirements</div>${rowsHtml||'<p class="hint">Not directly required in this path.</p>'}<div class="sectionTitle" style="margin-top:18px">Required fusions</div>${s.fusion.length?s.fusion.map(fusionNeedMarkup).join("")+'<p class="hint">Target is the finished fusion variant. Keep ingredients until the fusion is made; check eligible ingredient variants in game.</p>':'<p class="hint">No remaining required fusions use this droid.</p>'}${optional.length?`<details class="otherFusions"><summary>Other known fusions (${optional.length})</summary><p class="hint">Not required in the selected range for this path. You may still want them for your collection.</p>${optional.map(r=>`<div class="fusionNeed"><b>${esc(r[1])}</b><div class="recipeLine">${recipeText(r)}</div></div>`).join("")}</details>`:""}<p class="hint">Different active Kyber colours are marked CHECK COLOUR unless they match exactly. Check the game before selling; collection, income and other paths are not included.</p></div>`;
 }
 function init(){
  renderRebirth();
@@ -293,7 +346,7 @@ function dexPortrait(name){const role=dexRole(name),col=DEX_ROLES[role].colour;
  return `<svg viewBox="0 0 100 100" role="img" aria-label="${esc(DEX_ROLES[role].label)} droid icon" style="color:${col}"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M50 18 V9 M43 9 H57"/><rect x="20" y="22" width="60" height="47" rx="12"/><path d="M29 70 V85 H40 M71 70 V85 H60 M20 50 H11 V67 M80 50 H89 V67"/><path d="M34 58 H66"/></g><circle cx="36" cy="42" r="6" fill="currentColor"/><circle cx="64" cy="42" r="6" fill="currentColor"/><rect x="44" y="74" width="12" height="7" rx="2" fill="currentColor"/></svg>`;
 }
 function dexTile(n){const owned=dexOwned(n),status=owned===DEX_TIERS.length?"complete":owned?"partial":"missing";
- return `<details class="dexTile ${status}" data-dex-card="${esc(n)}"><summary class="dexTileHead"><div class="dexArt" style="background:radial-gradient(circle at 50% 32%,${DEX_ROLES[dexRole(n)].colour}30,#151c30 75%)">${dexPortrait(n)}</div><div class="dexTitle" title="${esc(n)}">${esc(n)}</div><div class="dexSub">${owned}/${DEX_TIERS.length} variants · ${owned===DEX_TIERS.length?"Complete":owned?"In progress":"Not collected"} ▾</div>${rebirthRecipe(n)}</summary><div class="dexTileBody"><label class="dexRoleLabel">Type <select data-dex-role="${esc(n)}">${Object.entries(DEX_ROLES).map(([key,role])=>`<option value="${key}" ${dexRole(n)===key?"selected":""}>${role.label}</option>`).join("")}</select></label><button class="dexQuick" type="button" data-quick-dex="${esc(n)}">${localStorage.getItem(dexKey(n,"DEFAULT"))==="1"?"✓ Default collected":"+ Mark Default owned"}</button><div class="dexVariants">${DEX_TIERS.map(t=>`<label><input type="checkbox" data-dex="${esc(n)}" data-tier="${t}" ${localStorage.getItem(dexKey(n,t))==="1"?"checked":""}> ${t.charAt(0)+t.slice(1).toLowerCase()}</label>`).join("")}</div></div></details>`;
+ return `<details class="dexTile ${status}" data-dex-card="${esc(n)}"><summary class="dexTileHead"><div class="dexArt" style="background:radial-gradient(circle at 50% 32%,${DEX_ROLES[dexRole(n)].colour}30,#151c30 75%)">${dexPortrait(n)}</div><div class="dexTitle" title="${esc(n)}">${esc(n)}</div><div class="dexSub">${owned}/${DEX_TIERS.length} variants · ${owned===DEX_TIERS.length?"Complete":owned?"In progress":"Not collected"} ▾</div>${rebirthRecipe(n)}</summary><div class="dexTileBody"><label class="dexRoleLabel">Type <select data-dex-role="${esc(n)}">${Object.entries(DEX_ROLES).map(([key,role])=>`<option value="${key}" ${dexRole(n)===key?"selected":""}>${role.label}</option>`).join("")}</select></label><button class="dexQuick" type="button" data-quick-dex="${esc(n)}">${localStorage.getItem(dexKey(n,"DEFAULT"))==="1"?"✓ Default collected":"+ Mark Default owned"}</button><div class="dexVariants">${DEX_TIERS.map(t=>`<label><input type="checkbox" data-dex="${esc(n)}" data-tier="${t}" ${localStorage.getItem(dexKey(n,t))==="1"?"checked":""}> ${variantBadge(t)}</label>`).join("")}</div></div></details>`;
 }
 function renderDex(){const q=($("#dexSearch").value||"").trim().toUpperCase(),names=dexNames();const collected=names.filter(n=>dexOwned(n)>0).length;const variants=names.reduce((a,n)=>a+dexOwned(n),0);
  const openCards=[...document.querySelectorAll(".dexTile[open]")].map(x=>x.dataset.dexCard);const openGroups=[...document.querySelectorAll(".dexGroup[open]")].map(x=>x.dataset.group);
@@ -323,12 +376,114 @@ function renderFusions(){
  const options=[...new Set(FUSION_RECIPES.flatMap(r=>r.slice(1).map(ingredientName)))].sort((a,b)=>a.localeCompare(b));$("#fusionIngredients").innerHTML=options.map(n=>`<option value="${esc(n)}"></option>`).join("");renderFusionMatches();
  const done=FUSION_RECIPES.reduce((a,r)=>a+fusionCount(r[1]),0),total=FUSION_RECIPES.length*DEX_TIERS.length;
  const incomplete=$("#fusionIncomplete").checked;
- $("#fusionList").innerHTML=`<p class="hint">${done} / ${total} variants fused · ${Math.round(done/total*100)}%</p>`+["Rare","Epic","Legendary","Mythic","New"].map(group=>{const rows=FUSION_RECIPES.filter(r=>r[0]===group&&(!incomplete||fusionCount(r[1])<DEX_TIERS.length));return rows.length?`<h3 style="color:var(--accent);margin-top:20px">${group.toUpperCase()}</h3>`+rows.map(r=>`<div class="fusionRecipe"><div class="sectionTitle">${esc(r[1])}</div><div class="hint">${recipeText(r)}</div>${r.slice(2).map((ingredient,i)=>`<label class="ingredient"><input type="checkbox" data-ingredient="${r[1]}:${i}" ${localStorage.getItem("ingredient6:"+r[1]+":"+i)==="1"?"checked":""}> ${esc(ingredientName(ingredient))} ${i>0&&r.slice(2,i+2).filter(x=>x===ingredient).length>1?'(extra copy)':''}</label>`).join("")}<details data-name="${esc(r[1])}" ${opened.has(r[1])?"open":""}><summary style="cursor:pointer;padding:10px 0;font-weight:800">Variants fused · ${fusionCount(r[1])}/${DEX_TIERS.length}</summary>${localStorage.getItem("fusion6:"+r[1])==="1"?'<p class="hint">Previously marked fused; variant not recorded.</p>':''}<div class="dexVariants">${DEX_TIERS.map(t=>`<label><input type="checkbox" data-fusion-variant="${esc(fusionVariantKey(r[1],t))}" ${localStorage.getItem(fusionVariantKey(r[1],t))==="1"?"checked":""}> ${esc(t)}</label>`).join("")}</div></details></div>`).join(""):""}).join("");
+ $("#fusionList").innerHTML=`<p class="hint">${done} / ${total} variants fused · ${Math.round(done/total*100)}%</p>`+["Rare","Epic","Legendary","Mythic","New"].map(group=>{const rows=FUSION_RECIPES.filter(r=>r[0]===group&&(!incomplete||fusionCount(r[1])<DEX_TIERS.length));return rows.length?`<h3 style="color:var(--accent);margin-top:20px">${group.toUpperCase()}</h3>`+rows.map(r=>`<div class="fusionRecipe"><div class="sectionTitle">${esc(r[1])}</div><div class="hint">${recipeText(r)}</div>${r.slice(2).map((ingredient,i)=>`<label class="ingredient"><input type="checkbox" data-ingredient="${r[1]}:${i}" ${localStorage.getItem("ingredient6:"+r[1]+":"+i)==="1"?"checked":""}> ${esc(ingredientName(ingredient))} ${i>0&&r.slice(2,i+2).filter(x=>x===ingredient).length>1?'(extra copy)':''}</label>`).join("")}<details data-name="${esc(r[1])}" ${opened.has(r[1])?"open":""}><summary style="cursor:pointer;padding:10px 0;font-weight:800">Variants fused · ${fusionCount(r[1])}/${DEX_TIERS.length}</summary>${localStorage.getItem("fusion6:"+r[1])==="1"?'<p class="hint">Previously marked fused; variant not recorded.</p>':''}<div class="dexVariants">${DEX_TIERS.map(t=>`<label><input type="checkbox" data-fusion-variant="${esc(fusionVariantKey(r[1],t))}" ${localStorage.getItem(fusionVariantKey(r[1],t))==="1"?"checked":""}> ${variantBadge(t)}</label>`).join("")}</div></details></div>`).join(""):""}).join("");
 }
 document.addEventListener("change",e=>{let x=e.target;if(x.dataset.fusionVariant){localStorage.setItem(x.dataset.fusionVariant,x.checked?"1":"0");renderFusions()}if(x.dataset.dex){localStorage.setItem(dexKey(x.dataset.dex,x.dataset.tier),x.checked?"1":"0");renderDex()}if(x.dataset.fusion){localStorage.setItem("fusion6:"+x.dataset.fusion,x.checked?"1":"0");renderFusions()}if(x.dataset.ingredient){localStorage.setItem("ingredient6:"+x.dataset.ingredient,x.checked?"1":"0")}});
 
 document.addEventListener("click",e=>{const btn=e.target.closest("[data-quick-dex]");if(!btn)return;const n=btn.dataset.quickDex,k=dexKey(n,"DEFAULT");localStorage.setItem(k,localStorage.getItem(k)==="1"?"0":"1");renderDex()});
+const VARIANT_COLOURS={"DEFAULT":"#cbd2dc","GOLD":"#ffd36d","DIAMOND":"#87eaff","RAINBOW":"#f1d0ff","BESKAR":"#c5cbd6","GALACTIC":"#ce9bff","STELLAR":"#ffb96f","KYBER WHITE":"#f3f6ff","KYBER GREEN":"#7de89b","KYBER BLUE":"#80beff","KYBER PURPLE":"#d6a0ff","KYBER YELLOW":"#ffde60","KYBER RED":"#ff8b95"};
+function variantBadge(t){
+ return `<span class="variant ${t==="RAINBOW"?"variant-rainbow":""}" style="--vcolor:${VARIANT_COLOURS[t]||"#cbd2dc"}"><i class="variant-dot" aria-hidden="true"></i>${esc(t)}</span>`;
+}
+function statusBadge(s){return `<span class="status status-${s.direct.length?"keep":s.fusion.length?"fusion":"sell"}">${s.label}</span>`}
+function prepKey(rb,x){return `prep23:${cycle}:${rb}:${nameKey(x.name)}:${x.tier}`}
+function prepared(rb,x){return localStorage.getItem(prepKey(rb,x))==="1"}
+function readyCheckbox(rb,x,label="Ready"){
+ return `<label class="readyCheck"><input type="checkbox" data-prep-key="${esc(prepKey(rb,x))}" aria-label="${esc("Mark "+x.name+" "+x.tier+" ready for rebirth "+rb)}" ${prepared(rb,x)?"checked":""}> ${label}</label>`;
+}
+function readiness(rb){
+ const req=rows().find(r=>r.rb===rb)?.reqs||[],done=req.filter(x=>prepared(rb,x)).length;
+ return {done,total:req.length};
+}
+function progressMarkup(done,total,label){
+ return `<div class="readiness"><div class="readyMeta"><strong>${done}/${total} ${esc(label)}</strong>${done===total&&total?'<span class="status status-ready">ALL CHECKED</span>':""}</div><div class="bar" role="progressbar" aria-label="${esc(label)}" aria-valuemin="0" aria-valuemax="${total||1}" aria-valuenow="${done}"><i class="${done===total?"":"inprogress"}" style="width:${total?100*done/total:0}%"></i></div></div>`;
+}
+function readinessMarkup(rb){const {done,total}=readiness(rb);return progressMarkup(done,total,"droids ready")}
+function planWindow(){return rows().filter(r=>r.rb>=current&&r.rb<=current+5)}
+let planMode="levels",fusionHorizon="all",lastPlanContext="";
+function setPlanMode(mode){planMode=mode==="ingredients"?"ingredients":"levels";renderPlanner()}
+function setFusionHorizon(mode){fusionHorizon=mode==="window"?"window":"all";renderPlanner()}
+function fusionTargets(horizon=fusionHorizon){
+ const range=horizon==="window"?planWindow():rows().filter(r=>r.rb>=current);
+ return range.flatMap(r=>r.reqs.flatMap(x=>{const recipe=recipeFor(x.name);return recipe?[{...x,rb:r.rb,recipe}]:[]}));
+}
+function groupedIngredients(f){
+ const m=new Map();
+ for(const n of f.recipe.slice(2)){
+  const key=nameKey(n);if(!m.has(key))m.set(key,{name:ingredientName(n),key,need:0});m.get(key).need++;
+ }
+ // Follow the chart's display order without changing original recipe storage.
+ const display=RECIPE_DISPLAY[f.recipe[1]]||f.recipe.slice(2);
+ return [...m.values()].sort((a,b)=>display.findIndex(n=>nameKey(n)===a.key)-display.findIndex(n=>nameKey(n)===b.key));
+}
+function reserveKey(f,i){return `reserve23:${cycle}:${f.rb}:${nameKey(f.name)}:${f.tier}:${i.key}`}
+function reserved(f,i){const n=Number(localStorage.getItem(reserveKey(f,i))||0);return Math.max(0,Math.min(i.need,Number.isFinite(n)?Math.trunc(n):0))}
+function reserveTotals(targets){
+ const missing=new Map();
+ for(const f of targets){if(prepared(f.rb,f))continue;for(const i of groupedIngredients(f)){
+  const left=i.need-reserved(f,i);
+  if(left>0){if(!missing.has(i.key))missing.set(i.key,{name:i.name,need:0});missing.get(i.key).need+=left}
+ }}
+ return [...missing.values()].sort((a,b)=>a.name.localeCompare(b.name));
+}
+function fusionPlanCard(f){
+ const ingredients=groupedIngredients(f),done=ingredients.reduce((sum,i)=>sum+reserved(f,i),0),total=ingredients.reduce((sum,i)=>sum+i.need,0),ready=prepared(f.rb,f);
+ return `<div class="card planFusion"><div class="resultHead"><div><div class="rname">${esc(f.name)}</div>${variantBadge(f.tier)}</div><span class="pill">RB ${f.rb}</span></div>${rebirthRecipe(f.name)}<div style="margin:10px 0 4px">${readyCheckbox(f.rb,f,"Finished fusion ready")}</div>${ready?'<span class="status status-ready">PREPARED</span>':progressMarkup(done,total,"copies reserved")+`<div>${ingredients.map(i=>{const have=reserved(f,i),key=reserveKey(f,i);return `<div class="ingredientRow"><span>${esc(i.name)}</span><div class="stepper"><button type="button" data-step-key="${esc(key)}" data-step-max="${i.need}" data-step-delta="-1" aria-label="${esc("Remove reserved "+i.name+" for "+f.name)}" ${have===0?"disabled":""}>−</button><output>${have}/${i.need}</output><button type="button" data-step-key="${esc(key)}" data-step-max="${i.need}" data-step-delta="1" aria-label="${esc("Reserve "+i.name+" for "+f.name)}" ${have===i.need?"disabled":""}>+</button></div></div>`}).join("")}</div>`}${!ready&&done===total?'<div class="hint">All copies reserved. Check eligible variants in-game, make the fusion, then tick Finished fusion ready.</div>':""}</div>`;
+}
+function renderPlanner(){
+ $("#planLevelsBtn").classList.toggle("on",planMode==="levels");$("#planIngredientsBtn").classList.toggle("on",planMode==="ingredients");
+ $("#planLevelsBtn").setAttribute("aria-pressed",String(planMode==="levels"));$("#planIngredientsBtn").setAttribute("aria-pressed",String(planMode==="ingredients"));
+ const p=$("#planContent");
+ if(planMode==="levels"){
+  const context=cycle+":"+current,keepOpen=lastPlanContext===context;
+  const opened=new Set([...document.querySelectorAll(".planLevel[open]")].map(e=>Number(e.dataset.rb)));
+  const range=planWindow(),summary=range.reduce((a,r)=>{const v=readiness(r.rb);a.done+=v.done;a.total+=v.total;return a},{done:0,total:0});
+  p.innerHTML=`<div class="card"><div class="sectionTitle"><span>RB ${current}${range.length>1?"–"+range.at(-1).rb:""}</span><span class="mini">Path ${cycle}</span></div>${progressMarkup(summary.done,summary.total,"requirements checked")}<p class="hint" style="margin:7px 0 0">Tick a droid once you have the required variant. Checks are saved for each rebirth, separately from your collection.</p></div>`+range.map(r=>{const v=readiness(r.rb);return `<details class="card planLevel" data-rb="${r.rb}" ${(keepOpen?opened.has(r.rb):r.rb<=current+1)?"open":""}><summary><span class="planLevelTitle">Rebirth ${r.rb}${r.rb===current?' <span class="mini">· Current</span>':""}</span><span class="status ${v.done===v.total?"status-ready":"status-neutral"}">${v.done}/${v.total}</span></summary><div style="margin-top:8px">${readinessMarkup(r.rb)}${reqRows(r.rb,false)}</div></details>`}).join("");
+  lastPlanContext=context;
+ }else{
+  lastPlanContext="";
+  const targets=fusionTargets(),missing=reserveTotals(targets),ready=targets.filter(f=>prepared(f.rb,f)).length;
+  p.innerHTML=`<div class="card"><div class="sectionTitle"><span>Fusion preparation</span><span class="mini">Path ${cycle}</span></div><label for="fusionHorizon">Show recipes for</label><select id="fusionHorizon" class="field" onchange="setFusionHorizon(this.value)"><option value="all" ${fusionHorizon==="all"?"selected":""}>All remaining rebirths</option><option value="window" ${fusionHorizon==="window"?"selected":""}>Current + next 5 rebirths</option></select><div style="margin-top:12px">${progressMarkup(ready,targets.length,"finished fusions ready")}</div><p class="hint">Reserve copies for each target. Do not assign the same physical droid twice. These manual counts are not live inventory or proof of eligible variants.</p>${missing.length?`<details><summary style="font-weight:750">Copies still to reserve (${missing.reduce((s,i)=>s+i.need,0)})</summary><div class="missingTable">${missing.map(i=>`<span>${esc(i.name)}</span><b>${i.need}</b>`).join("")}</div><p class="mini">Fusion ingredients only; direct rebirth droids are separate.</p></details>`:""}</div>${targets.length?targets.map(fusionPlanCard).join(""):'<div class="card empty">No required fusion in this range. Choose all remaining rebirths to prepare further ahead.</div>'}`;
+ }
+}
+let sellScope=localStorage.sellScope23==="after"?"after":"include",sellFilter="sell",sellLimit=20;
+function sellCutoff(){return sellScope==="after"?current:current-1}
+function sellRows(){return allNames().map(name=>{const advice=keepSellFor(name,sellCutoff());return {name,advice,type:advice.direct.length?"keep":advice.fusion.length?"fusion":"sell"}})}
+function setSellScope(value){sellLimit=20;sellScope=value==="after"?"after":"include";localStorage.sellScope23=sellScope;renderSell()}
+function setSellFilter(value){if(["all","keep","fusion","sell"].includes(value)){sellFilter=value;sellLimit=20;renderSell()}}
+function sellSearchChanged(){sellLimit=20;if($("#sellSearch").value.trim())sellFilter="all";renderSell()}
+function showMoreSell(){sellLimit+=20;renderSell()}
+function renderSell(){
+ const all=sellRows(),q=nameKey($("#sellSearch").value.trim());
+ $("#sellScope").value=sellScope;
+ $("#sellContext").textContent=`Path ${cycle} · ${sellScope==="after"?"After":"Including"} rebirth ${current}`;
+ const counts={all:all.length,keep:0,fusion:0,sell:0};all.forEach(x=>counts[x.type]++);
+ $("#sellFilters").innerHTML=[["all","All"],["keep","Keep"],["fusion","Fusion"],["sell","Sell"]].map(([key,label])=>`<button type="button" class="sellFilter ${sellFilter===key?"on":""}" aria-pressed="${sellFilter===key}" onclick="setSellFilter('${key}')"><b>${counts[key]}</b>${label}</button>`).join("");
+ const filtered=all.filter(x=>(sellFilter==="all"||x.type===sellFilter)&&nameKey(x.name).includes(q));
+ $("#sellList").innerHTML=filtered.length?filtered.slice(0,sellLimit).map(({name,advice:s,type})=>`<div class="sellItem"><div class="sellRow"><button type="button" class="droidLink" data-sell-name="${esc(name)}">${esc(name)}</button>${statusBadge(s)}</div>${type==="sell"?'<div class="mini">No remaining known need on this path</div>':`<div class="mini">Next use: RB ${s.first} · Last use: RB ${s.last}</div>${s.direct.length?`<div class="mini">Direct: RB ${s.direct[0].rb} · ${variantBadge(s.direct[0].tier)}</div>`:""}${s.fusion.length?`<details class="fusionUses" style="margin-top:6px"><summary>Needed for ${s.fusion.length} future fusion${s.fusion.length===1?"":"s"}</summary>${s.fusion.map(fusionNeedMarkup).join("")}</details>`:""}`}${rebirthRecipe(name)}</div>`).join("")+(filtered.length>sellLimit?`<button type="button" class="navBtn wide" style="margin-top:12px" onclick="showMoreSell()">Show more (${filtered.length-sellLimit} remaining)</button>`:""):'<div class="empty">No matching droids in this category.</div>';
+}
+function refreshProgressExtras(){if(activeView==="planner")renderPlanner();if(activeView==="sell")renderSell()}
+function refreshPrep(){renderRebirth();if(activeView==="planner")renderPlanner()}
+document.addEventListener("change",e=>{
+ const k=e.target.dataset.prepKey;
+ if(k&&k.startsWith("prep23:")){
+  localStorage.setItem(k,e.target.checked?"1":"0");refreshPrep();
+ }
+});
+document.addEventListener("click",e=>{
+ const step=e.target.closest("[data-step-key]");
+ if(step&&!step.disabled){
+  const k=step.dataset.stepKey,max=Number(step.dataset.stepMax),delta=Number(step.dataset.stepDelta);
+  if(k.startsWith("reserve23:")&&Number.isFinite(max)&&[1,-1].includes(delta)){
+   const n=Number(localStorage.getItem(k)||0);localStorage.setItem(k,String(Math.max(0,Math.min(max,(Number.isFinite(n)?Math.trunc(n):0)+delta))));
+   renderPlanner();
+  }
+ }
+ const link=e.target.closest("[data-sell-name]");
+ if(link){$("#search").value=link.dataset.sellName;setSearchScope(sellScope);showView("search")}
+});
+
 init();
-function renderScourge(){const q=$("#scourgeSearch").value.toUpperCase();$("#prestige").value=localStorage.getItem("scourgePrestige")||0;$("#activeScourge").value=localStorage.getItem("scourgeActive")||0;$("#scourgeList").innerHTML=dexNames().filter(n=>nameKey(n).includes(nameKey(q))).map(n=>`<div class="scourgeRow"><b>${esc(n)}</b>${["Owned","Handed in"].map(t=>`<label><input type="checkbox" data-scourge="${esc(n.toUpperCase()+":"+t)}" ${localStorage.getItem("scourge:"+n.toUpperCase()+":"+t)==="1"?"checked":""}> ${t}</label>`).join("")}${rebirthRecipe(n)}</div>`).join("")}document.addEventListener("change",e=>{if(e.target.dataset.scourge)localStorage.setItem("scourge:"+e.target.dataset.scourge,e.target.checked?"1":"0")});function backup(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({...localStorage})],{type:"application/json"}));a.download="droid-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}async function restore(f){if(!f)return;try{const o=JSON.parse(await f.text());if(!o||Array.isArray(o)||typeof o!=="object")throw Error();if(!confirm("Merge saved backup into this device?"))return;for(const [k,v] of Object.entries(o))if(typeof v==="string"&&/^(dex6:|dexRole:|fusion6:|ingredient6:|scourge|cycle$|rb$|searchRb$|searchScope$)/.test(k))localStorage.setItem(k,v);location.reload()}catch{alert("Invalid backup file")}}
+function renderScourge(){const q=$("#scourgeSearch").value.toUpperCase();$("#prestige").value=localStorage.getItem("scourgePrestige")||0;$("#activeScourge").value=localStorage.getItem("scourgeActive")||0;$("#scourgeList").innerHTML=dexNames().filter(n=>nameKey(n).includes(nameKey(q))).map(n=>`<div class="scourgeRow"><b>${esc(n)}</b>${["Owned","Handed in"].map(t=>`<label><input type="checkbox" data-scourge="${esc(n.toUpperCase()+":"+t)}" ${localStorage.getItem("scourge:"+n.toUpperCase()+":"+t)==="1"?"checked":""}> ${t}</label>`).join("")}${rebirthRecipe(n)}</div>`).join("")}document.addEventListener("change",e=>{if(e.target.dataset.scourge)localStorage.setItem("scourge:"+e.target.dataset.scourge,e.target.checked?"1":"0")});function backup(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({...localStorage})],{type:"application/json"}));a.download="droid-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}async function restore(f){if(!f)return;try{const o=JSON.parse(await f.text());if(!o||Array.isArray(o)||typeof o!=="object")throw Error();if(!confirm("Merge saved backup into this device?"))return;for(const [k,v] of Object.entries(o))if(typeof v==="string"&&/^(dex6:|dexRole:|fusion6:|ingredient6:|scourge|cycle$|rb$|searchRb$|searchScope$|searchPathMode24$|sellScope23$|prep23:|reserve23:)/.test(k))localStorage.setItem(k,v);location.reload()}catch{alert("Invalid backup file")}}
 </script>
 </body></html>

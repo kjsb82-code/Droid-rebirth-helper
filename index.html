@@ -45,6 +45,9 @@ label{display:block;font-size:12px;color:var(--muted);font-weight:650;margin:0 0
 .searchPathChoice{display:grid;grid-template-columns:1fr 1fr;background:#101a27;border:1px solid var(--line);border-radius:10px;padding:4px;gap:4px;margin-top:12px}.searchPathChoice button{border:0;border-radius:7px;background:transparent;color:var(--muted);font-size:13px;font-weight:750;min-height:43px;padding:8px 4px}.searchPathChoice button.on{color:var(--text);background:#26384c;box-shadow:inset 0 -2px var(--accent)}
 .searchPathCard{padding:10px 13px}.searchPathCard>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:7px;min-height:40px;font-size:16px;font-weight:800;cursor:pointer}.searchPathCard>summary::-webkit-details-marker{display:none}.searchPathCard>summary:after{content:"›";color:var(--muted);font-size:20px;line-height:1}.searchPathCard[open]>summary:after{content:"⌄"}.pathTitle{display:flex;align-items:center;gap:7px;min-width:0;flex:1}.pathDot{height:9px;width:9px;flex:none;border-radius:50%;background:var(--pathcolor)}.pathCount{font-size:11px;color:var(--muted);font-weight:650;text-align:right;flex:none}.searchPathCard.currentPath{border-color:var(--accent)}.currentPathNote{font-size:10px;color:var(--accent);font-weight:700;display:block}.pathSectionLabel{font-size:11px;color:var(--muted);font-weight:750;margin:9px 0 4px;text-transform:uppercase;letter-spacing:.3px}.pathReqLine{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:6px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}.pathReqLine:last-child{border-bottom:0}.pathReqLine .rb{font-size:12px}.pathFusionLine{padding:8px 0;border-bottom:1px solid var(--line)}.pathFusionLine:last-child{border-bottom:0}.pathFusionLine .recipeLine{font-size:12px}.pathReqLine.past,.pathFusionLine.past{opacity:.73}.pathReqLine.past .variant{color:var(--muted)}.currentCheckLabel{font-size:12px;font-weight:700;color:var(--muted);margin:10px 0 -4px}.noPathNeed{color:var(--muted);font-size:13px;margin:4px 0 8px}.pathResultsTitle{font-size:17px;font-weight:800;margin-top:17px}.pathResultsHint{margin:3px 0 9px}
 @media(max-width:365px){.searchPathCard{padding:9px}.pathCount{font-size:10px}.pathReqLine{grid-template-columns:42px minmax(0,1fr) auto}.searchPathChoice button{font-size:12px}}
+
+/* A required droid can be contained in a finished fusion. Keep this distinct from making a future fusion. */
+.fusionAlternatives{grid-column:1/-1;padding:8px 10px;border:1px solid #3d5368;border-radius:8px;background:#111c2a;font-size:12px}.fusionAlternatives>summary{color:#a7dafa;font-weight:750;cursor:pointer}.altRecipe{padding:7px 0;border-bottom:1px solid var(--line)}.altRecipe:last-child{border-bottom:0;padding-bottom:1px}.altRecipe b{display:block;color:var(--text);font-size:13px}.altRecipe .recipeLine{margin-top:2px;font-size:12px}.altTarget{font-size:11px;color:var(--muted);margin:7px 0 2px}.status-option{background:#19364c;color:#b8e4ff}.optionVerdict{background:#183247;color:#b8e4ff;border-left:3px solid #80beff}.substitutionLine{padding:8px 0;border-bottom:1px solid var(--line)}.substitutionLine:last-child{border-bottom:0}.substitutionLine .mini{margin-top:3px}.pathCount{white-space:normal;max-width:140px}.pathReqLine.past,.pathFusionLine.past,.substitutionLine.past{opacity:.73}
 </style>
 </head>
 <body><div class="wrap">
@@ -87,7 +90,7 @@ label{display:block;font-size:12px;color:var(--muted);font-weight:650;margin:0 0
   <label for="sellSearch">Filter known droids</label><input id="sellSearch" class="field" placeholder="Search any droid…" oninput="sellSearchChanged()">
   <div class="scopeControl"><label for="sellScope">Check requirements</label><select id="sellScope" class="field" onchange="setSellScope(this.value)"><option value="include">Including this rebirth</option><option value="after">After this rebirth</option></select></div>
   <div id="sellFilters" class="sellFilters"></div>
-  <p class="hint" style="margin:6px 0">Sell means no remaining known direct or fusion requirement on this path. Not a live inventory; other paths, collections, income and Scourge are not included.</p>
+  <p class="hint" style="margin:6px 0">Sell means no remaining known direct, fusion ingredient or substitute use on this path. Keep includes optional fusion substitutes. Not a live inventory; other paths, collections, income and Scourge are not included.</p>
   <div id="sellList" class="sellList"></div>
  </div>
 </section>
@@ -103,9 +106,9 @@ label{display:block;font-size:12px;color:var(--muted);font-weight:650;margin:0 0
  <div id="result"></div>
 </div>
 
-<div id="scourgeView" class="view"><div class="card"><div class="sectionTitle">SCOURGEDEX</div><p class="hint">Track owned and handed-in droids separately. Candidate list is drawn from the Droidex, not a verified Scourge roster.</p><label>Prestige resets <input type="number" min="0" id="prestige" class="field" onchange="localStorage.setItem('scourgePrestige',this.value)"></label><label>Active Scourge droids <input type="number" min="0" id="activeScourge" class="field" onchange="localStorage.setItem('scourgeActive',this.value)"></label><p class="hint">Hive Mind bonus rates and rewards are not verified in this build.</p><input id="scourgeSearch" class="field" placeholder="Find a droid" oninput="renderScourge()"><div id="scourgeList"></div></div></div><div id="settingsView" class="view"><div class="card"><div class="sectionTitle">BACKUP & RESTORE</div><p>Save a copy of your collection before clearing browser data.</p><button class="navBtn" onclick="backup()">EXPORT BACKUP</button><input type="file" accept=".json" onchange="restore(this.files[0])" class="field"></div></div><div class="small">Fan-made helper · v24. KEEP includes later direct requirements and known fusion ingredients for this path. SELL means no remaining known requirement in this path; it does not account for collection, income, other paths or Scourge. Fusion variants shown are the required finished droid, not a guarantee of ingredient variant eligibility.</div>
+<div id="scourgeView" class="view"><div class="card"><div class="sectionTitle">SCOURGEDEX</div><p class="hint">Track owned and handed-in droids separately. Candidate list is drawn from the Droidex, not a verified Scourge roster.</p><label>Prestige resets <input type="number" min="0" id="prestige" class="field" onchange="localStorage.setItem('scourgePrestige',this.value)"></label><label>Active Scourge droids <input type="number" min="0" id="activeScourge" class="field" onchange="localStorage.setItem('scourgeActive',this.value)"></label><p class="hint">Hive Mind bonus rates and rewards are not verified in this build.</p><input id="scourgeSearch" class="field" placeholder="Find a droid" oninput="renderScourge()"><div id="scourgeList"></div></div></div><div id="settingsView" class="view"><div class="card"><div class="sectionTitle">BACKUP & RESTORE</div><p>Save a copy of your collection before clearing browser data.</p><button class="navBtn" onclick="backup()">EXPORT BACKUP</button><input type="file" accept=".json" onchange="restore(this.files[0])" class="field"></div></div><div class="small">Fan-made helper · v25. KEEP includes later direct requirements and known fusion ingredients. KEEP OPTION means the completed fusion could cover a later ingredient-droid requirement. SELL means no remaining known direct, fusion-ingredient or substitute use in this path; it does not account for collection, income, other paths or Scourge. Fusion variants shown are the required finished droid, not a guarantee of ingredient variant eligibility.</div>
 </div>
-<script src="data.js?v=24"></script>
+<script src="data.js?v=25"></script>
 <script>
 const TIER=["DEFAULT","GOLD","DIAMOND","RAINBOW","BESKAR","GALACTIC","STELLAR"];
 const MAX_RB=55;
@@ -139,10 +142,13 @@ function allNames(){return dexNames()}
 const pathIndexes=new Map();
 function pathIndex(path=cycle){
  path=Number(path);if(pathIndexes.has(path))return pathIndexes.get(path);
- const direct=new Map(), fusion=new Map();
+ const direct=new Map(), fusion=new Map(), substitutes=new Map();
  const add=(map,key,item)=>{if(!map.has(key))map.set(key,[]);map.get(key).push(item)};
  for(const r of rows(path))for(const x of r.reqs){
    add(direct,nameKey(x.name),{...x,rb:r.rb});
+   for(const alt of usesFor(x.name)){
+     if(nameKey(alt[1])!==nameKey(x.name))add(substitutes,nameKey(alt[1]),{name:x.name,tier:x.tier,rb:r.rb,recipe:alt});
+   }
    const recipe=recipeFor(x.name);
    if(recipe){
      for(const key of new Set(recipe.slice(2).map(nameKey))){
@@ -150,15 +156,30 @@ function pathIndex(path=cycle){
      }
    }
  }
- const index={direct,fusion};pathIndexes.set(path,index);return index;
+ const index={direct,fusion,substitutes};pathIndexes.set(path,index);return index;
 }
 function requirements(name,path=cycle){return pathIndex(path).direct.get(nameKey(name))||[]}
 function fusionNeeds(name,afterRb,path=cycle){return (pathIndex(path).fusion.get(nameKey(name))||[]).filter(x=>x.rb>afterRb)}
+function substituteNeeds(name,afterRb,path=cycle){
+ return (pathIndex(path).substitutes.get(nameKey(name))||[]).filter(x=>x.rb>afterRb);
+}
 function keepSellFor(name,afterRb,path=cycle){
  const direct=requirements(name,path).filter(x=>x.rb>afterRb);
  const fusion=fusionNeeds(name,afterRb,path);
- const levels=[...direct,...fusion].map(x=>x.rb).sort((a,b)=>a-b);
- return {keep:levels.length>0,label:direct.length?"KEEP":fusion.length?"KEEP FOR FUSION":"SELL",detail:direct.length?"Direct • RB "+direct[0].rb:fusion.length?"Fusion • RB "+fusion[0].rb:"No later known need",direct,fusion,first:levels[0],last:levels.at(-1)};
+ const substitutes=substituteNeeds(name,afterRb,path);
+ const levels=[...direct,...fusion,...substitutes].map(x=>x.rb).sort((a,b)=>a-b);
+ return {keep:levels.length>0,label:direct.length?"KEEP":fusion.length?"KEEP FOR FUSION":substitutes.length?"KEEP OPTION":"SELL",detail:direct.length?"Direct • RB "+direct[0].rb:fusion.length?"Fusion • RB "+fusion[0].rb:substitutes.length?"Possible substitute • RB "+substitutes[0].rb:"No later known need",direct,fusion,substitutes,first:levels[0],last:levels.at(-1)};
+}
+function adviceStyle(s){return s.direct.length?"keep":s.fusion.length?"fusionVerdict":s.substitutes.length?"optionVerdict":"sell"}
+function substitutionMarkup(f,cutoff=-1,active=false){
+ const passed=active&&f.rb<=cutoff;
+ return `<div class="substitutionLine ${passed?"past":""}"><div class="fusionNeedTop"><b>${esc(f.name)}</b><span class="tag">RB ${f.rb}${passed?" · PASSED":""}</span></div><div class="mini">Fusion can cover this droid · Required: ${variantBadge(f.tier)}</div></div>`;
+}
+function fusionAlternatives(name,tier="",rb=null,open=false,context="search"){
+ const alternatives=usesFor(name);
+ if(!alternatives.length)return "";
+ const key=rb===null?"":`data-alt-key="${esc(context+":"+cycle+":"+rb+":"+nameKey(name))}"`;
+ return `<details class="fusionAlternatives" ${key} ${open?"open":""}><summary>Check existing fusions (${alternatives.length})</summary>${tier?`<div class="altTarget">Check or upgrade the fusion to the required variant: ${variantBadge(tier)}</div>`:'<div class="altTarget">These finished fusions contain the searched droid and may cover its direct rebirth requirements.</div>'}${alternatives.map(r=>`<div class="altRecipe"><b>${esc(r[1])}</b><div class="recipeLine">${recipeText(r)}</div></div>`).join("")}</details>`;
 }
 function tierStatus(owned,required){
  if(owned===required)return "HAVE";
@@ -201,25 +222,27 @@ function rebirthRecipe(name){
  if(!recipe)return "";
  return `<div class="rebirthRecipe"><b>FUSION RECIPE</b>${recipeText(recipe)}</div>`;
 }
-function reqRows(rb,withActions,openUses=new Set()){
+function reqRows(rb,withActions,openUses=new Set(),altStates=new Map(),context=withActions?"current":"planner"){
  const r=rows().find(x=>x.rb===rb); if(!r)return "";
  return r.reqs.map(x=>{
-   const s=keepSellFor(x.name,rb);
-   return `<div class="rrow"><div><div class="rname">${esc(x.name)}</div><div class="rtier">${variantBadge(x.tier)}</div></div>${readyCheckbox(rb,x)}${withActions?`<div class="action">${statusBadge(s)}<small>${s.detail}</small></div>`:""}${rebirthRecipe(x.name)}${withActions&&s.fusion.length?`<details class="fusionUses" data-rebirth-use="${esc(prepKey(rb,x))}" ${openUses.has(prepKey(rb,x))?"open":""}><summary>Used in ${s.fusion.length} later fusion${s.fusion.length===1?"":"s"}</summary>${s.fusion.map(fusionNeedMarkup).join("")}</details>`:""}</div>`;
+   const s=keepSellFor(x.name,rb),altKey=context+":"+cycle+":"+rb+":"+nameKey(x.name);
+   const altOpen=altStates.has(altKey)?altStates.get(altKey):withActions;
+   return `<div class="rrow"><div><div class="rname">${esc(x.name)}</div><div class="rtier">${variantBadge(x.tier)}</div></div>${readyCheckbox(rb,x)}${withActions?`<div class="action">${statusBadge(s)}<small>${s.detail}</small></div>`:""}${rebirthRecipe(x.name)}${fusionAlternatives(x.name,x.tier,rb,altOpen,context)}${withActions&&s.fusion.length?`<details class="fusionUses" data-rebirth-use="${esc(prepKey(rb,x))}" ${openUses.has(prepKey(rb,x))?"open":""}><summary>Used in ${s.fusion.length} later fusion${s.fusion.length===1?"":"s"}</summary>${s.fusion.map(fusionNeedMarkup).join("")}</details>`:""}${withActions&&s.substitutes.length?`<details class="fusionAlternatives"><summary>Can cover ${s.substitutes.length} later droid requirement${s.substitutes.length===1?"":"s"}</summary>${s.substitutes.map(f=>substitutionMarkup(f)).join("")}</details>`:""}</div>`;
  }).join("");
 }
 function renderRebirth(){
  const openUses=new Set([...document.querySelectorAll("[data-rebirth-use][open]")].map(e=>e.dataset.rebirthUse));
+ const altStates=new Map([...document.querySelectorAll("[data-alt-key]")].map(e=>[e.dataset.altKey,e.open]));
  document.documentElement.style.setProperty("--accent",COLORS[cycle]);
  $("#cycleSelect").innerHTML=[1,2,3,4,5,6].map(n=>`<option value="${n}" ${n===cycle?'selected':''}>Path ${n}</option>`).join("");
  $("#cycleSelect").value=String(cycle);
  $("#rebirthSelect").innerHTML=Array.from({length:MAX_RB},(_,i)=>`<option value="${i+1}" ${i+1===current?'selected':''}>RB ${i+1} / ${MAX_RB}</option>`).join("");
  $("#rebirthSelect").value=String(current);
  $("#searchScope").value=searchScope;
- $("#currentPanel").innerHTML=`<div class="sectionTitle"><span>Rebirth ${current}</span><span class="mini">Current · Path ${cycle}</span></div>${readinessMarkup(current)}<p class="mini" style="margin:0 0 8px">Keep / sell advice is for after this rebirth.</p>${reqRows(current,true,openUses)}`;
+ $("#currentPanel").innerHTML=`<div class="sectionTitle"><span>Rebirth ${current}</span><span class="mini">Current · Path ${cycle}</span></div>${readinessMarkup(current)}<p class="mini" style="margin:0 0 8px">Keep / sell advice is for after this rebirth. Check any existing fusions before collecting another droid.</p>${reqRows(current,true,openUses,altStates,"current")}`;
  if(current<MAX_RB){
    $("#nextPanel").style.display="";
-   $("#nextPanel").innerHTML=`<div class="sectionTitle"><span>Rebirth ${current+1}</span><span class="mini">Next</span></div>${readinessMarkup(current+1)}${reqRows(current+1,false)}`;
+   $("#nextPanel").innerHTML=`<div class="sectionTitle"><span>Rebirth ${current+1}</span><span class="mini">Next</span></div>${readinessMarkup(current+1)}${reqRows(current+1,false,new Set(),altStates,"next")}`;
  }else{
    $("#nextPanel").style.display=""; $("#nextPanel").innerHTML=`<div class="sectionTitle"><span>FINAL REBIRTH</span></div><div class="mini">Rebirth ${MAX_RB} is the final rebirth in this cycle.</div>`;
  }
@@ -231,12 +254,12 @@ function setSearchPathMode(value){
 }
 function allPathRequirements(name){
  return Object.keys(REBIRTH_DATA).map(Number).sort((a,b)=>a-b).map(path=>({
-   path,direct:requirements(name,path),fusion:fusionNeeds(name,0,path)
+   path,direct:requirements(name,path),fusion:fusionNeeds(name,0,path),substitutes:substituteNeeds(name,0,path)
  }));
 }
 function searchPathCard(p,owned,cutoff,open){
- const active=p.path===cycle, direct=p.direct, fusion=p.fusion;
- const heading=`<summary><span class="pathTitle"><i class="pathDot" style="--pathcolor:${COLORS[p.path]}" aria-hidden="true"></i><span>Path ${p.path}${active?'<span class="currentPathNote">Your current path</span>':""}</span></span><span class="pathCount">${direct.length} direct · ${fusion.length} fusion</span></summary>`;
+ const active=p.path===cycle, direct=p.direct, fusion=p.fusion,substitutes=p.substitutes;
+ const heading=`<summary><span class="pathTitle"><i class="pathDot" style="--pathcolor:${COLORS[p.path]}" aria-hidden="true"></i><span>Path ${p.path}${active?'<span class="currentPathNote">Your current path</span>':""}</span></span><span class="pathCount">${direct.length} direct · ${fusion.length} fusion${substitutes.length?" · "+substitutes.length+" option"+(substitutes.length===1?"":"s"):""}</span></summary>`;
  const directRows=direct.length?`<div class="pathSectionLabel">Direct rebirth requirements</div>${direct.map(x=>{
   const passed=active&&x.rb<=cutoff;
   return `<div class="pathReqLine ${passed?"past":""}"><div class="rb">RB ${x.rb}</div><div>${variantBadge(x.tier)}</div>${active?`<span class="tag">${passed?"PASSED":tierStatus(owned,x.tier)}</span>`:""}</div>`;
@@ -245,13 +268,14 @@ function searchPathCard(p,owned,cutoff,open){
    const passed=active&&f.rb<=cutoff;
    return `<div class="pathFusionLine ${passed?"past":""}"><div class="fusionNeedTop"><b>${esc(f.name)}</b><span class="tag">RB ${f.rb}${passed?" · PASSED":""}</span></div><div class="mini">${f.count} cop${f.count===1?"y":"ies"} · Target: ${variantBadge(f.tier)}</div><div class="recipeLine">${recipeText(f.recipe)}</div></div>`;
  }).join("")}`:"";
- return `<details data-search-path="${p.path}" class="card searchPathCard ${active?"currentPath":""}" ${open?"open":""}>${heading}${directRows||fusionRows?directRows+fusionRows:'<div class="noPathNeed">No known direct or fusion requirement on this path.</div>'}</details>`;
+ const altRows=substitutes.length?`<div class="pathSectionLabel">Can substitute for these required droids</div>${substitutes.map(f=>substitutionMarkup(f,cutoff,active)).join("")}`:"";
+ return `<details data-search-path="${p.path}" class="card searchPathCard ${active?"currentPath":""}" ${open?"open":""}>${heading}${directRows||fusionRows||altRows?directRows+fusionRows+altRows:'<div class="noPathNeed">No known direct, fusion ingredient or substitute use on this path.</div>'}</details>`;
 }
 function renderAllPaths(exact,s,owned,cutoff,verdict){
- const paths=allPathRequirements(exact),others=paths.filter(p=>p.path!==cycle&&(p.direct.length||p.fusion.length)),used=new Set(paths.flatMap(p=>p.fusion.map(f=>nameKey(f.name)))),optional=usesFor(exact).filter(r=>!used.has(nameKey(r[1])));
+ const paths=allPathRequirements(exact),others=paths.filter(p=>p.path!==cycle&&(p.direct.length||p.fusion.length||p.substitutes.length)),used=new Set(paths.flatMap(p=>p.fusion.map(f=>nameKey(f.name)))),optional=usesFor(exact).filter(r=>!used.has(nameKey(r[1])));
  const existing=[...document.querySelectorAll("[data-search-path]")],same=lastAllQuery===nameKey(exact)&&existing.length>0,opened=new Set(existing.filter(el=>el.open).map(el=>Number(el.dataset.searchPath)));
  lastAllQuery=nameKey(exact);
- $("#result").innerHTML=`<div class="card"><div class="resultHead"><div class="droid">${esc(exact)}</div><div class="pill">ALL 6 PATHS</div></div>${rebirthRecipe(exact)}<div class="currentCheckLabel">KEEP / SELL · CURRENT PATH ${cycle} ONLY</div><div class="verdict ${s.direct.length?"keep":s.fusion.length?"fusionVerdict":"sell"}">${s.label}<div style="font-size:12px;font-weight:650;margin-top:4px">${verdict}</div></div>${!s.keep&&others.length?`<p class="hint">Also needed on ${others.length===1?"path "+others[0].path:"paths "+others.map(p=>p.path).join(", ")}. The sell advice applies only to your current path.</p>`:""}<div class="mini">Matching variants are shown for your current path. Other paths show every rebirth from 1 to 55 without applying your current progress.</div></div><div class="pathResultsTitle">Requirements by path</div><p class="hint pathResultsHint">Tap any path to collapse or expand it. Fusion variants are targets, not guaranteed ingredient variants.</p>${paths.map(p=>searchPathCard(p,owned,cutoff,!same||opened.has(p.path))).join("")}${optional.length?`<details class="card otherFusions"><summary>Other known fusions (${optional.length})</summary><p class="hint">Not required on any of the six known paths. You may still want them for your collection.</p>${optional.map(r=>`<div class="fusionNeed"><b>${esc(r[1])}</b><div class="recipeLine">${recipeText(r)}</div></div>`).join("")}</details>`:""}<p class="hint">Different Kyber colours are marked CHECK COLOUR unless they match exactly. Check the game before selling; this is not live inventory.</p>`;
+ $("#result").innerHTML=`<div class="card"><div class="resultHead"><div class="droid">${esc(exact)}</div><div class="pill">ALL 6 PATHS</div></div>${rebirthRecipe(exact)}${fusionAlternatives(exact,"",null,true)}<div class="currentCheckLabel">KEEP / SELL · CURRENT PATH ${cycle} ONLY</div><div class="verdict ${adviceStyle(s)}">${s.label}<div style="font-size:12px;font-weight:650;margin-top:4px">${verdict}</div></div>${!s.keep&&others.length?`<p class="hint">Also required or potentially useful on ${others.length===1?"path "+others[0].path:"paths "+others.map(p=>p.path).join(", ")}. The sell advice applies only to your current path.</p>`:""}<div class="mini">Matching variants are shown for your current path. Other paths show every rebirth from 1 to 55 without applying your current progress.</div></div><div class="pathResultsTitle">Requirements by path</div><p class="hint pathResultsHint">Tap any path to collapse or expand it. Fusion ingredient needs and finished-fusion substitutes are listed separately.</p>${paths.map(p=>searchPathCard(p,owned,cutoff,!same||opened.has(p.path))).join("")}${optional.length?`<details class="card otherFusions"><summary>Other known fusions (${optional.length})</summary><p class="hint">Not required on any of the six known paths. You may still want them for your collection.</p>${optional.map(r=>`<div class="fusionNeed"><b>${esc(r[1])}</b><div class="recipeLine">${recipeText(r)}</div></div>`).join("")}</details>`:""}<p class="hint">Different Kyber colours are marked CHECK COLOUR unless they match exactly. Confirm each fusion substitute in-game; one fusion may not cover multiple requirements at once. This is not live inventory.</p>`;
 }
 function render(){
  $("#allPathsBtn").classList.toggle("on",searchPathMode==="all");$("#currentPathBtn").classList.toggle("on",searchPathMode==="current");
@@ -266,12 +290,13 @@ function render(){
  }
  const searchCurrent=searchCutoff(),s=keepSellFor(exact,searchCurrent),req=requirements(exact),owned=$("#owned").value;
  const when=searchScope==="include"?"Including rebirth "+current:"After rebirth "+current;
- const verdict=s.keep?`${when}, keep for ${s.direct.length?"direct requirements":""}${s.direct.length&&s.fusion.length?" and ":""}${s.fusion.length?"fusion ingredients":""}. Next use: RB ${s.first}. Last use: RB ${s.last}.`:`${when}, no remaining direct requirement or known required fusion in this path.`;
+ const reasons=[s.direct.length?"direct requirements":"",s.fusion.length?"fusion ingredients":"",s.substitutes.length?"optional rebirth substitutes":""].filter(Boolean);
+ const verdict=s.keep?`${when}, ${s.direct.length||s.fusion.length?"keep for "+reasons.join(" and "):"this fusion may cover a later required droid; keep it if you need that option"}. Next use: RB ${s.first}. Last use: RB ${s.last}.`:`${when}, no remaining direct requirement, required fusion ingredient or potential substitute use on this path.`;
  if(searchPathMode==="all"){renderAllPaths(exact,s,owned,searchCurrent,verdict);return}
  lastAllQuery="";
  const rowsHtml=req.map(x=>{const passed=x.rb<=searchCurrent,isNext=s.direct.length&&x.rb===s.direct[0].rb;return `<div class="row ${isNext?'next':''}"><div class="rb">RB ${x.rb}</div><div><div class="tier">${variantBadge(x.tier)}</div><div class="future">${passed?"Passed":isNext?"Next direct requirement":"Later this path"}</div></div><div class="tag">${passed?"DONE":tierStatus(owned,x.tier)}</div></div>`}).join("");
  const optional=usesFor(exact).filter(r=>!s.fusion.some(f=>nameKey(f.name)===nameKey(r[1])));
- $("#result").innerHTML=`<div class="card"><div class="resultHead"><div class="droid">${esc(exact)}</div><div class="pill">CYCLE ${cycle}</div></div>${rebirthRecipe(exact)}<div class="verdict ${s.direct.length?"keep":s.fusion.length?"fusionVerdict":"sell"}">${s.label}<div style="font-size:12px;font-weight:650;margin-top:4px">${verdict}</div></div><div class="sectionTitle">Direct requirements</div>${rowsHtml||'<p class="hint">Not directly required in this path.</p>'}<div class="sectionTitle" style="margin-top:18px">Required fusions</div>${s.fusion.length?s.fusion.map(fusionNeedMarkup).join("")+'<p class="hint">Target is the finished fusion variant. Keep ingredients until the fusion is made; check eligible ingredient variants in game.</p>':'<p class="hint">No remaining required fusions use this droid.</p>'}${optional.length?`<details class="otherFusions"><summary>Other known fusions (${optional.length})</summary><p class="hint">Not required in the selected range for this path. You may still want them for your collection.</p>${optional.map(r=>`<div class="fusionNeed"><b>${esc(r[1])}</b><div class="recipeLine">${recipeText(r)}</div></div>`).join("")}</details>`:""}<p class="hint">Different active Kyber colours are marked CHECK COLOUR unless they match exactly. Check the game before selling; collection, income and other paths are not included.</p></div>`;
+ $("#result").innerHTML=`<div class="card"><div class="resultHead"><div class="droid">${esc(exact)}</div><div class="pill">CYCLE ${cycle}</div></div>${rebirthRecipe(exact)}${fusionAlternatives(exact,"",null,true)}<div class="verdict ${adviceStyle(s)}">${s.label}<div style="font-size:12px;font-weight:650;margin-top:4px">${verdict}</div></div><div class="sectionTitle">Direct requirements</div>${rowsHtml||'<p class="hint">Not directly required in this path.</p>'}<div class="sectionTitle" style="margin-top:18px">Required fusions</div>${s.fusion.length?s.fusion.map(fusionNeedMarkup).join("")+'<p class="hint">Target is the finished fusion variant. Keep ingredients until the fusion is made; check eligible ingredient variants in game.</p>':'<p class="hint">No remaining required fusions use this droid.</p>'}<div class="sectionTitle" style="margin-top:18px">Possible rebirth substitutes</div>${s.substitutes.length?s.substitutes.map(f=>substitutionMarkup(f)).join("")+'<p class="hint">These are optional uses of the finished fusion, not additional mandatory droids.</p>':'<p class="hint">No remaining substitute use on this path.</p>'}${optional.length?`<details class="otherFusions"><summary>Other known fusions (${optional.length})</summary><p class="hint">Not required in the selected range for this path. You may still want them for your collection.</p>${optional.map(r=>`<div class="fusionNeed"><b>${esc(r[1])}</b><div class="recipeLine">${recipeText(r)}</div></div>`).join("")}</details>`:""}<p class="hint">Different active Kyber colours are marked CHECK COLOUR unless they match exactly. Confirm substitutes in-game; do not assume one fusion covers multiple requirements. Collection, income and other paths are not included.</p></div>`;
 }
 function init(){
  renderRebirth();
@@ -385,7 +410,7 @@ const VARIANT_COLOURS={"DEFAULT":"#cbd2dc","GOLD":"#ffd36d","DIAMOND":"#87eaff",
 function variantBadge(t){
  return `<span class="variant ${t==="RAINBOW"?"variant-rainbow":""}" style="--vcolor:${VARIANT_COLOURS[t]||"#cbd2dc"}"><i class="variant-dot" aria-hidden="true"></i>${esc(t)}</span>`;
 }
-function statusBadge(s){return `<span class="status status-${s.direct.length?"keep":s.fusion.length?"fusion":"sell"}">${s.label}</span>`}
+function statusBadge(s){return `<span class="status status-${s.direct.length?"keep":s.fusion.length?"fusion":s.substitutes.length?"option":"sell"}">${s.label}</span>`}
 function prepKey(rb,x){return `prep23:${cycle}:${rb}:${nameKey(x.name)}:${x.tier}`}
 function prepared(rb,x){return localStorage.getItem(prepKey(rb,x))==="1"}
 function readyCheckbox(rb,x,label="Ready"){
@@ -437,8 +462,9 @@ function renderPlanner(){
  if(planMode==="levels"){
   const context=cycle+":"+current,keepOpen=lastPlanContext===context;
   const opened=new Set([...document.querySelectorAll(".planLevel[open]")].map(e=>Number(e.dataset.rb)));
+  const altStates=new Map([...document.querySelectorAll("[data-alt-key]")].map(e=>[e.dataset.altKey,e.open]));
   const range=planWindow(),summary=range.reduce((a,r)=>{const v=readiness(r.rb);a.done+=v.done;a.total+=v.total;return a},{done:0,total:0});
-  p.innerHTML=`<div class="card"><div class="sectionTitle"><span>RB ${current}${range.length>1?"–"+range.at(-1).rb:""}</span><span class="mini">Path ${cycle}</span></div>${progressMarkup(summary.done,summary.total,"requirements checked")}<p class="hint" style="margin:7px 0 0">Tick a droid once you have the required variant. Checks are saved for each rebirth, separately from your collection.</p></div>`+range.map(r=>{const v=readiness(r.rb);return `<details class="card planLevel" data-rb="${r.rb}" ${(keepOpen?opened.has(r.rb):r.rb<=current+1)?"open":""}><summary><span class="planLevelTitle">Rebirth ${r.rb}${r.rb===current?' <span class="mini">· Current</span>':""}</span><span class="status ${v.done===v.total?"status-ready":"status-neutral"}">${v.done}/${v.total}</span></summary><div style="margin-top:8px">${readinessMarkup(r.rb)}${reqRows(r.rb,false)}</div></details>`}).join("");
+  p.innerHTML=`<div class="card"><div class="sectionTitle"><span>RB ${current}${range.length>1?"–"+range.at(-1).rb:""}</span><span class="mini">Path ${cycle}</span></div>${progressMarkup(summary.done,summary.total,"requirements checked")}<p class="hint" style="margin:7px 0 0">Tick a droid once you have the required variant or an eligible finished fusion. Confirm in-game before marking ready. Checks are saved for each rebirth, separately from your collection.</p></div>`+range.map(r=>{const v=readiness(r.rb);return `<details class="card planLevel" data-rb="${r.rb}" ${(keepOpen?opened.has(r.rb):r.rb<=current+1)?"open":""}><summary><span class="planLevelTitle">Rebirth ${r.rb}${r.rb===current?' <span class="mini">· Current</span>':""}</span><span class="status ${v.done===v.total?"status-ready":"status-neutral"}">${v.done}/${v.total}</span></summary><div style="margin-top:8px">${readinessMarkup(r.rb)}${reqRows(r.rb,false,new Set(),altStates,"planner")}</div></details>`}).join("");
   lastPlanContext=context;
  }else{
   lastPlanContext="";
@@ -448,7 +474,7 @@ function renderPlanner(){
 }
 let sellScope=localStorage.sellScope23==="after"?"after":"include",sellFilter="sell",sellLimit=20;
 function sellCutoff(){return sellScope==="after"?current:current-1}
-function sellRows(){return allNames().map(name=>{const advice=keepSellFor(name,sellCutoff());return {name,advice,type:advice.direct.length?"keep":advice.fusion.length?"fusion":"sell"}})}
+function sellRows(){return allNames().map(name=>{const advice=keepSellFor(name,sellCutoff());return {name,advice,type:advice.direct.length?"keep":advice.fusion.length?"fusion":advice.substitutes.length?"keep":"sell"}})}
 function setSellScope(value){sellLimit=20;sellScope=value==="after"?"after":"include";localStorage.sellScope23=sellScope;renderSell()}
 function setSellFilter(value){if(["all","keep","fusion","sell"].includes(value)){sellFilter=value;sellLimit=20;renderSell()}}
 function sellSearchChanged(){sellLimit=20;if($("#sellSearch").value.trim())sellFilter="all";renderSell()}
@@ -460,7 +486,7 @@ function renderSell(){
  const counts={all:all.length,keep:0,fusion:0,sell:0};all.forEach(x=>counts[x.type]++);
  $("#sellFilters").innerHTML=[["all","All"],["keep","Keep"],["fusion","Fusion"],["sell","Sell"]].map(([key,label])=>`<button type="button" class="sellFilter ${sellFilter===key?"on":""}" aria-pressed="${sellFilter===key}" onclick="setSellFilter('${key}')"><b>${counts[key]}</b>${label}</button>`).join("");
  const filtered=all.filter(x=>(sellFilter==="all"||x.type===sellFilter)&&nameKey(x.name).includes(q));
- $("#sellList").innerHTML=filtered.length?filtered.slice(0,sellLimit).map(({name,advice:s,type})=>`<div class="sellItem"><div class="sellRow"><button type="button" class="droidLink" data-sell-name="${esc(name)}">${esc(name)}</button>${statusBadge(s)}</div>${type==="sell"?'<div class="mini">No remaining known need on this path</div>':`<div class="mini">Next use: RB ${s.first} · Last use: RB ${s.last}</div>${s.direct.length?`<div class="mini">Direct: RB ${s.direct[0].rb} · ${variantBadge(s.direct[0].tier)}</div>`:""}${s.fusion.length?`<details class="fusionUses" style="margin-top:6px"><summary>Needed for ${s.fusion.length} future fusion${s.fusion.length===1?"":"s"}</summary>${s.fusion.map(fusionNeedMarkup).join("")}</details>`:""}`}${rebirthRecipe(name)}</div>`).join("")+(filtered.length>sellLimit?`<button type="button" class="navBtn wide" style="margin-top:12px" onclick="showMoreSell()">Show more (${filtered.length-sellLimit} remaining)</button>`:""):'<div class="empty">No matching droids in this category.</div>';
+ $("#sellList").innerHTML=filtered.length?filtered.slice(0,sellLimit).map(({name,advice:s,type})=>`<div class="sellItem"><div class="sellRow"><button type="button" class="droidLink" data-sell-name="${esc(name)}">${esc(name)}</button>${statusBadge(s)}</div>${type==="sell"?'<div class="mini">No remaining known use on this path</div>':`<div class="mini">Next use: RB ${s.first} · Last use: RB ${s.last}</div>${s.direct.length?`<div class="mini">Direct: RB ${s.direct[0].rb} · ${variantBadge(s.direct[0].tier)}</div>`:""}${s.fusion.length?`<details class="fusionUses" style="margin-top:6px"><summary>Needed for ${s.fusion.length} future fusion${s.fusion.length===1?"":"s"}</summary>${s.fusion.map(fusionNeedMarkup).join("")}</details>`:""}${s.substitutes.length?`<details class="fusionAlternatives" style="margin-top:6px"><summary>Can cover ${s.substitutes.length} later rebirth requirement${s.substitutes.length===1?"":"s"}</summary>${s.substitutes.map(f=>substitutionMarkup(f)).join("")}</details>`:""}`}${rebirthRecipe(name)}</div>`).join("")+(filtered.length>sellLimit?`<button type="button" class="navBtn wide" style="margin-top:12px" onclick="showMoreSell()">Show more (${filtered.length-sellLimit} remaining)</button>`:""):'<div class="empty">No matching droids in this category.</div>';
 }
 function refreshProgressExtras(){if(activeView==="planner")renderPlanner();if(activeView==="sell")renderSell()}
 function refreshPrep(){renderRebirth();if(activeView==="planner")renderPlanner()}
